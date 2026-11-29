@@ -127,26 +127,35 @@ class Graph{
         return hasPathHelper(src,dest,vis,q);
     }
 
-    bool cycleUndirHelper(int src,int parent,vector<bool> &vis){
+    int isBipartiteHelper(int src,int parent,vector<bool> &vis,int &count){
         vis[src] = true;
         list<int>neighbours = l[src];
         for(int v : neighbours){
             if(!vis[v]){
-                if(cycleUndirHelper(v,src,vis)){
-                    return true;
+                if(isBipartiteHelper(v,src,vis,count) != 0){
+                    return ++count;
                 }
             } else {
                 if(v != parent){
-                    return true;
+                    return ++count;
                 }
             }
         }
-        return false;
+        return count;
     }
 
-    bool cycleUndir(){
+    int isBipaprtite(){
         vector<bool> vis(V,false);
-        return cycleUndirHelper(0,-1,vis);
+        int count = 0;
+        isBipartiteHelper(0,-1,vis,count);
+        if(count == 0){
+            cout << "Is Biparptite Graph" << endl;
+        } else if(count %2 == 0){
+            cout << "Is Biparptite Graph" << endl;
+        } else {
+            cout << "Not Bipartite Graph" << endl;
+        }
+        return count;
     }
 
     bool cycleDirHelper(int src,vector<bool> &vis,vector<bool> &recPath){
@@ -182,32 +191,28 @@ class Graph{
   
     }
 
-    bool isBiparptiteGraph(){ // Graph coloring Method
-        vector<int>colors(V,-1);
-        queue<int>q;
-        q.push(0);
-        colors[0] = 0;
-        while(q.size() > 0) {
-            int curr = q.front();
-            q.pop();
-            list<int>neighbours = l[curr];
+    // bool isBiparptiteGraph(){ // Graph coloring Method
+    //     vector<int>colors(V,-1);
+    //     queue<int>q;
+    //     q.push(0);
+    //     colors[0] = 0;
+    //     while(q.size() > 0) {
+    //         int curr = q.front();
+    //         q.pop();
+    //         list<int>neighbours = l[curr];
 
-            for(int v : neighbours){
-                if(colors[v] == -1){
-                    colors[v] = !colors[curr];
-                    q.push(v);
-                } else {
-                    if(colors[curr] == colors[v]){
-                        return false;
-                    }
-                }
-            }
-        }
-        return true;
-    }
-
-    // bool isBiparptite(){ // CycleMethod
-
+    //         for(int v : neighbours){
+    //             if(colors[v] == -1){
+    //                 colors[v] = !colors[curr];
+    //                 q.push(v);
+    //             } else {
+    //                 if(colors[curr] == colors[v]){
+    //                     return false;
+    //                 }
+    //             }
+    //         }
+    //     }
+    //     return true;
     // }
 
     void allPathHelper(int src,int dest,vector<bool>&vis,string &path){
@@ -263,13 +268,12 @@ class Graph{
 };
 
 int main(){
-    Graph graph(6,false);
+    Graph graph(6);
+    graph.addEdge(1,0);
+    graph.addEdge(1,2);
     graph.addEdge(2,3);
-    graph.addEdge(3,1);
-    graph.addEdge(4,0);
-    graph.addEdge(4,1);
-    graph.addEdge(5,0);
-    graph.addEdge(5,2);
-    graph.topologicalSorting();
+    graph.addEdge(3,0);
+    graph.addEdge(3,5);
+    cout << graph.isBipaprtite();
     return 0;
 }

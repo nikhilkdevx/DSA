@@ -101,7 +101,7 @@ int main(){
     graph.addEdge(1,0);
     graph.addEdge(0,2);
     graph.addEdge(2,3);
-    // graph.addEdge(3,0);
+    graph.addEdge(3,0);
     cout << graph.isCycleDir() << endl;
     return 0;
 }

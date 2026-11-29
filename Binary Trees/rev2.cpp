@@ -120,36 +120,13 @@ int diameterOfTree1(Node* root){
 
 }
 
-bool isSubTree(Node* root1,Node* root2){
-    if(root1 == NULL && root2 == NULL){
-        return true;
-    }
-    if(root1 == NULL || root2 == NULL){
-        return false;
-    }
+// Write The SubTree Code Later oN
+// Top View Of A tree
 
-    if(root1->data != root2->data){
-        return false;
-    }
 
-    bool left = isSubTree(root1->left,root2->left);
-    bool right = isSubTree(root1->right,root2->right);
-
-    if(!left){
-        return false;
-    }
-    if(!right){
-        return false;
-    }
-
-    return true;
-}
 
 int main(){
     vector<int>nodes = {1,2,4,-1,-1,-1,3,-1,5,-1,-1};
-    Node* root2 = new Node(1);
-    root2->left = new Node(2);
-    Node* root1 = BuildTree(nodes);
-    cout << isSubTree(root1,root2) << endl;
+    Node* root = BuildTree(nodes);
     return 0;
 }

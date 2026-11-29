@@ -2,6 +2,7 @@
 #include <vector>
 #include <list>
 #include<queue>
+#include<stack>
 using namespace std;
 
 class Graph{
@@ -205,9 +206,9 @@ class Graph{
         return true;
     }
 
-    bool isBiparptite(){ // CycleMethod
+    // bool isBiparptite(){ // CycleMethod
 
-    }
+    // }
 
     void allPathHelper(int src,int dest,vector<bool>&vis,string &path){
         vis[src] = true;
@@ -233,17 +234,42 @@ class Graph{
         string path = "";
         allPathHelper(src,dest,vis,path);
     }
+
+    void topoHelper(int src,vector<bool>&vis, stack<int>&s){
+        vis[src] = true;
+        list<int>neighbours = l[src];
+        for(int v : neighbours){
+            if(!vis[v]){
+                topoHelper(v,vis,s);
+            }
+        }
+        s.push(src);
+    }
+
+    void topologicalSorting(){
+        vector<bool>vis(V,false);
+        stack<int>s;
+        for(int i = 0;i<V;i++){
+            if(!vis[i]){
+                topoHelper(i,vis,s);
+            }
+        }
+        while(!s.empty()){
+            cout << s.top() << " ";
+            s.pop();
+        }
+    }
+    
 };
 
 int main(){
     Graph graph(6,false);
-    graph.addEdge(0,3);
     graph.addEdge(2,3);
     graph.addEdge(3,1);
     graph.addEdge(4,0);
     graph.addEdge(4,1);
     graph.addEdge(5,0);
     graph.addEdge(5,2);
-    graph.allPath(5,1);
+    graph.topologicalSorting();
     return 0;
 }

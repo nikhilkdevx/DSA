@@ -148,11 +148,10 @@ class Graph{
         vector<bool> vis(V,false);
         int count = 0;
         isBipartiteHelper(0,-1,vis,count);
-        if(count == 0){
-            cout << "Is Biparptite Graph" << endl;
-        } else if(count %2 == 0){
-            cout << "Is Biparptite Graph" << endl;
-        } else {
+        if(count % 2 == 0){
+        cout << "Is Bipartite Graph" << endl;
+        }
+        else{
             cout << "Not Bipartite Graph" << endl;
         }
         return count;

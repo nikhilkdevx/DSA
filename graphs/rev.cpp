@@ -210,19 +210,28 @@ class Graph{
     }
 
     void allPathHelper(int src,int dest,vector<bool>&vis,string &path){
+        vis[src] = true;
+        path.push_back(src);
         if(src == dest){
-            cout << path << endl;
+            for(int node : path){
+                cout << node << " ";
+            }
+            cout << endl;
+        } else {
+            for(int v : l[src]){
+                if(!vis[v]){
+                    allPathHelper(v,dest,vis,path);
+                }
+            }
         }
+        path.pop_back();
+        vis[src] = false;
     }
 
     void allPath(int src,int dest){
         vector<bool>vis(V,false);
         string path = "";
-        for(int i = 0;i<V;i++){
-            if(!vis[i]){
-                allPathHelper(i,dest,vis);
-            }
-        }
+        allPathHelper(src,dest,vis,path);
     }
 };
 

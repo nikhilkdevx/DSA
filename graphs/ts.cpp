@@ -6,6 +6,7 @@
 #include <vector>
 #include <list>
 #include<queue>
+#include<stack>
 using namespace std;
 
 class Graph{
@@ -36,8 +37,43 @@ class Graph{
             cout << endl;
         }
     }
+
+    void topologicalSortingHelper(vector<bool>&vis,int src,stack<int> &s){
+        vis[src] = true;
+        list<int>neighbours = l[src];
+        for(int v: neighbours){
+            if(!vis[v]){
+                topologicalSortingHelper(vis,v,s);
+            }
+        }
+        s.push(src);
+    }
+
+    void topologicalSorting(){
+        vector<bool>vis(V,false);
+        stack<int>s;
+        for(int i = 0 ;i<V;i++){
+            if(!vis[i]){
+                topologicalSortingHelper(vis,i,s);
+            } 
+        }
+        while(s.size() > 0){
+            cout << s.top() << " ";
+            s.pop();
+
+        }
+    };
 };
 
 int main(){
+    // DAG
+    Graph graph(6,false);
+    graph.addEdge(2,3);
+    graph.addEdge(3,1);
+    graph.addEdge(4,0);
+    graph.addEdge(4,1);
+    graph.addEdge(5,0);
+    graph.addEdge(5,2);
+    graph.topologicalSorting();
     return 0;
 }

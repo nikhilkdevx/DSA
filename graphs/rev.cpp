@@ -208,15 +208,33 @@ class Graph{
     bool isBiparptite(){ // CycleMethod
 
     }
+
+    void allPathHelper(int src,int dest,vector<bool>&vis,string &path){
+        if(src == dest){
+            cout << path << endl;
+        }
+    }
+
+    void allPath(int src,int dest){
+        vector<bool>vis(V,false);
+        string path = "";
+        for(int i = 0;i<V;i++){
+            if(!vis[i]){
+                allPathHelper(i,dest,vis);
+            }
+        }
+    }
 };
 
 int main(){
-    Graph graph(5);
-    graph.addEdge(0,1);
-    graph.addEdge(0,2);
-    graph.addEdge(1,3);
+    Graph graph(6,false);
+    graph.addEdge(0,3);
     graph.addEdge(2,3);
-    // graph.addEdge(0,3);
-    cout << graph.isBiparptiteGraph() << endl;
+    graph.addEdge(3,1);
+    graph.addEdge(4,0);
+    graph.addEdge(4,1);
+    graph.addEdge(5,0);
+    graph.addEdge(5,2);
+    graph.printAllPaths(5,1);
     return 0;
 }

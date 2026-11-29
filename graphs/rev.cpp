@@ -244,6 +244,6 @@ int main(){
     graph.addEdge(4,1);
     graph.addEdge(5,0);
     graph.addEdge(5,2);
-    graph.printAllPaths(5,1);
+    graph.allPath(5,1);
     return 0;
 }

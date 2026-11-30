@@ -120,7 +120,43 @@ int diameterOfTree1(Node* root){
 
 }
 
-// Write The SubTree Code Later oN
+bool isIdentical(Node* root1,Node* root2){
+    if(root1 == NULL && root2 == NULL){
+        return true;
+    }
+
+    if(root1 == NULL || root2 == NULL){
+        return false;
+    }
+
+    bool leftIdentical = isIdentical(root1->left,root2->left);
+    if(!leftIdentical){
+        return false;
+    }
+
+    bool rightIdentical = isIdentical(root1->right,root2->right);
+    if(!rightIdentical){
+        return false;
+    }
+
+    return leftIdentical && rightIdentical;
+}
+
+bool isSubTree(Node* root , Node* subRoot){
+    if(root == NULL && subRoot == NULL){
+        return true;
+    }
+
+    if(root == NULL || subRoot == NULL){
+        return false;
+    }
+
+    if(root->data == subRoot->data){
+        if(isIdentical(root,subRoot)){
+            return true;
+        }
+    }
+}
 // Top View Of A tree
 
 

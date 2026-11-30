@@ -19,7 +19,10 @@ class Graph{
 
     void addEdge(int u,int v){  // u---v
         l[u].push_back(v);
-        l[v].push_back(u);
+        if(undir){
+            l[v].push_back(u);
+        }
+        
     }
 
     void print(){
@@ -33,7 +36,7 @@ class Graph{
         }
     }
 
-    void calcIndegree(vector<int>indeg){
+    void calcIndegree(vector<int>&indeg){
         for(int i =0;i<V;i++){
             list<int> neigbhours = l[i];
             for(int v : neigbhours){
@@ -42,7 +45,7 @@ class Graph{
         }
     }
 
-    void topoSort2(){ // khan's Algo
+    void topoSort2(){ // khan's Algo for Cycle Detection , topoSorting
         vector<int>indeg(V,0);
         calcIndegree(indeg);
         queue<int>q;
@@ -78,5 +81,6 @@ int main(){
 
     graph.addEdge(5,0);
     graph.addEdge(5,2);
-
+    graph.topoSort2();
+    return 0;
 }

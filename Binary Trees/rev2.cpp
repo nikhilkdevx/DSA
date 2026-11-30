@@ -170,15 +170,45 @@ bool isSubTree(Node* root , Node* subRoot){
 }
 // Top View Of A tree
     void topViewOfTree(Node* root){
-        
+        if(root == NULL){
+            return;
+        }
+
+        queue<pair<Node* , int>> q;
+        map<int,int>m;
+        q.push(make_pair(root,0));
+
+        while(q.size() > 0){
+            pair<Node* , int> curr = q.front();
+            q.pop();
+
+            int currHd = curr.second;
+            Node* currNode = curr.first;
+
+            if(m[currHd] == 0){
+                m[currHd] = currNode->data;
+            }
+
+            if(currNode->left != NULL){
+                q.push(make_pair(currNode->left, currHd - 1));
+            }
+
+            if(currNode->right != NULL){
+                q.push(make_pair(currNode->right,currHd + 1));
+            }
+
+        }
+
+        for(auto it : m ){
+            cout << it.second << " ";
+        }
+        cout << endl;
     }
 
 
 int main(){
     vector<int>nodes = {1,2,4,-1,-1,-1,3,-1,5,-1,-1};
     Node* root = BuildTree(nodes);
-    Node* subroot = new Node(7);
-    subroot->left = new Node(5);
-    cout << isSubTree(root,subroot)<< endl;
+    
     return 0;
 }

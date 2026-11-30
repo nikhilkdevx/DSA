@@ -169,14 +169,16 @@ bool isSubTree(Node* root , Node* subRoot){
     return true;
 }
 // Top View Of A tree
-
+    void topViewOfTree(Node* root){
+        
+    }
 
 
 int main(){
     vector<int>nodes = {1,2,4,-1,-1,-1,3,-1,5,-1,-1};
     Node* root = BuildTree(nodes);
-    Node* subroot = new Node(2);
-    subroot->left = new Node(4);
+    Node* subroot = new Node(7);
+    subroot->left = new Node(5);
     cout << isSubTree(root,subroot)<< endl;
     return 0;
 }

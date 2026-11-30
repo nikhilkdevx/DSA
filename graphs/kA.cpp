@@ -43,8 +43,28 @@ class Graph{
     }
 
     void topoSort2(){ // khan's Algo
+        vector<int>indeg(V,0);
+        calcIndegree(indeg);
+        queue<int>q;
+        for(int i = 0;i<V;i++){
+            if(indeg[i] == 0){
+                q.push(i);
+            }
+        }
 
-
+        while(q.size() > 0){
+            int curr = q.front();
+            q.pop();
+            cout << curr << " ";
+            list<int>neighbours = l[curr];
+            for(int v: neighbours){
+                indeg[v]--;
+                if(indeg[v] == 0){
+                    q.push(v);
+                }
+            }
+        }
+        cout << endl;
     }
 };
 

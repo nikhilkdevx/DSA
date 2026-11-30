@@ -41,8 +41,9 @@ class Graph{
             }
         }
     }
-    
-    void topoSort2(){
+
+    void topoSort2(){ // khan's Algo
+
 
     }
 };

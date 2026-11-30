@@ -129,6 +129,10 @@ bool isIdentical(Node* root1,Node* root2){
         return false;
     }
 
+    if(root1->data != root2->data){
+        return false;
+    }
+
     bool leftIdentical = isIdentical(root1->left,root2->left);
     if(!leftIdentical){
         return false;
@@ -156,6 +160,13 @@ bool isSubTree(Node* root , Node* subRoot){
             return true;
         }
     }
+
+    bool leftSubTree = isSubTree(root->left,subRoot);
+    if(!leftSubTree){
+        return isSubTree(root->right,subRoot);
+    }
+
+    return true;
 }
 // Top View Of A tree
 
@@ -164,5 +175,8 @@ bool isSubTree(Node* root , Node* subRoot){
 int main(){
     vector<int>nodes = {1,2,4,-1,-1,-1,3,-1,5,-1,-1};
     Node* root = BuildTree(nodes);
+    Node* subroot = new Node(2);
+    subroot->left = new Node(4);
+    cout << isSubTree(root,subroot)<< endl;
     return 0;
 }

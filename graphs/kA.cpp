@@ -32,6 +32,19 @@ class Graph{
             cout << endl;
         }
     }
+
+    void calcIndegree(vector<int>indeg){
+        for(int i =0;i<V;i++){
+            list<int> neigbhours = l[i];
+            for(int v : neigbhours){
+                indeg[v]++;
+            }
+        }
+    }
+    
+    void topoSort2(){
+
+    }
 };
 
 int main(){
@@ -39,7 +52,6 @@ int main(){
     graph.addEdge(2,3);
     graph.addEdge(3,1);
 
-    
     graph.addEdge(4,0);
     graph.addEdge(4,1);
 

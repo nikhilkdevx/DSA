@@ -34,12 +34,12 @@ void dijkstra(int src,vector<vector<Edge>> graph,int V){
                 pq.push(make_pair(dist[e.v],e.v));
             }
         }
-
-        for(int d : dist){
-            cout << d << " ";
-        }
-        cout << endl;
     }
+
+    for(int d : dist){
+            cout << d << " ";
+    }
+    cout << endl;
 
     
 }
@@ -59,6 +59,6 @@ int main(){
 
     graph[4].push_back(Edge(3,2));
     graph[4].push_back(Edge(2,5));
-
+    dijkstra(0,graph,V);
     return 0;
 }

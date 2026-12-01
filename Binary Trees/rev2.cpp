@@ -206,7 +206,32 @@ void topViewOfTree(Node* root){
 }
 
 void kthLevel(Node* root , int k){
-    
+    if(root == NULL){
+        return;
+    }
+    queue<Node*>q;
+    int count = 1;
+    q.push(root);
+    while(q.size() > 0){
+        int levelSize = q.size();
+        for(int i = 0;i<levelSize;i++){
+            Node* curr = q.front();
+            q.pop();
+        
+            if(count == k){
+                cout << curr->data << " ";
+            }
+
+            if(curr->left != NULL){
+                q.push(curr ->left);
+            }
+
+            if(curr->right != NULL){
+                q.push(curr->right);
+            }
+        }
+        count++;
+    }
 }
 
 
@@ -215,6 +240,6 @@ void kthLevel(Node* root , int k){
 int main(){
     vector<int>nodes = {1,2,4,-1,-1,5,-1,-1,3,6,-1,-1,7,-1,-1};
     Node* root = BuildTree(nodes);
-    topViewOfTree(root);
+    kthLevel(root,3);
     return 0;
 }

@@ -265,6 +265,20 @@ class Graph{
     }
     
     // Revising kahn's Algo
+    void calcIndeg(vector<int>&indeg){
+        for(int i = 0;i<indeg.size();i++){
+            list<int>neighbours = l[i];
+            for(int v : neighbours){
+                indeg[v]++;
+            }
+        }
+    }
+
+    void topoSort2(){
+        vector<int>indeg(V,0);
+        calcIndeg(indeg);
+        
+    }
     
 };
 

@@ -276,8 +276,27 @@ class Graph{
 
     void topoSort2(){
         vector<int>indeg(V,0);
+        queue<int>q;
         calcIndeg(indeg);
-        
+        for(int i = 0;i<V;i++){
+            if(indeg[i] == 0){
+                q.push(i);
+            }
+        }
+
+        while(q.size() > 0){
+            for(int i = 0;i<V;i++){
+                int curr = q.front();
+                q.pop();
+                list<int>neighbours = l[curr];
+                for(int v : neighbours){
+                    indeg[v]--;
+                    if(indeg[v] == 0){
+                    q.push(v);
+                    }
+                }
+            }
+        }
     }
     
 };

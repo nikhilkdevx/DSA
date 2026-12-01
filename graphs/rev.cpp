@@ -287,6 +287,7 @@ class Graph{
         while(q.size() > 0){
             for(int i = 0;i<V;i++){
                 int curr = q.front();
+                cout << curr << " ";
                 q.pop();
                 list<int>neighbours = l[curr];
                 for(int v : neighbours){
@@ -297,6 +298,7 @@ class Graph{
                 }
             }
         }
+
     }
     
 };

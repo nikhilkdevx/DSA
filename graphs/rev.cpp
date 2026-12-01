@@ -264,15 +264,20 @@ class Graph{
         }
     }
     
+    // Revising kahn's Algo
+    
 };
 
 int main(){
-    Graph graph(6);
-    graph.addEdge(1,0);
-    graph.addEdge(1,2);
+    Graph graph(6,false);
     graph.addEdge(2,3);
-    graph.addEdge(3,0);
-    graph.addEdge(3,5);
-    cout << graph.isBipaprtite();
+    graph.addEdge(3,1);
+
+    graph.addEdge(4,0);
+    graph.addEdge(4,1);
+
+    graph.addEdge(5,0);
+    graph.addEdge(5,2);
+    graph.topoSort2();
     return 0;
 }

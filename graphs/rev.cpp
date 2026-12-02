@@ -352,6 +352,6 @@ int main(){
 
     graph[4].push_back(Edge(3,2));
     graph[4].push_back(Edge(2,5));
-    dijkstra(graph,0,6);
+    dijkstra(graph,3,6);
     return 0;
 }

@@ -318,7 +318,25 @@ class Graph{
 void dijkstra(vector<vector<Edge>> graph,int src,int V){
     priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>>pq;
     vector<int>dist(V,INT_MAX);
-    
+    pq.push(make_pair(0,src));
+    dist[src] = 0;
+
+    while (pq.size() > 0){
+        int u = pq.top().second;
+        pq.pop();
+        vector<Edge>edges = graph[u];
+        for(auto e : edges){
+            if(dist[e.v] > dist[u] + e.wt){
+                dist[e.v] = dist[u] + e.wt;
+                pq.push(make_pair(dist[e.v],e.v));
+            }
+        }
+    }
+
+    for(int d : dist){
+        cout << d << " ";
+    }
+    cout << endl;
 }
 
 int main(){
@@ -334,5 +352,6 @@ int main(){
 
     graph[4].push_back(Edge(3,2));
     graph[4].push_back(Edge(2,5));
+    dijkstra(graph,0,6);
     return 0;
 }

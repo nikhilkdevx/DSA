@@ -1,4 +1,4 @@
-// Dijkshtra's Algo
+// Dijkshtra's Algo --> Only Works for Posititve Weighted graphs
 #include <iostream>
 #include <vector>
 #include <list>

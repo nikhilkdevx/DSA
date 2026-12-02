@@ -17,7 +17,7 @@ class Edge{
     }
 };
 
-void dijkstra(int src,vector<vector<Edge>> graph,int V){
+void dijkstra(int src,vector<vector<Edge>> graph,int V){ // O((V+E) * log V)
     priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>>pq;
     vector<int>dist(V,INT_MAX);
     pq.push(make_pair(0,src));
@@ -62,3 +62,5 @@ int main(){
     dijkstra(0,graph,V);
     return 0;
 }
+
+// Dry Run this for 2,3,4,5

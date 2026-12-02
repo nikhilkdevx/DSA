@@ -234,6 +234,43 @@ void kthLevel(Node* root , int k){
     }
 }
 
+bool LCAHelper(vector<int>&path,int n,Node* root){
+    if(root == NULL){
+        return false;
+    }
+    path.push_back(root->data);
+    if(root->data == n){
+        return true;
+    }
+    bool isLeft = LCAHelper(path,n,root->left);
+    bool isRight = LCAHelper(path,n,root->right);
+
+    if(isLeft || isRight){
+        return true;
+    }
+
+    path.pop_back();
+    return false;
+}
+
+int LCA(Node* root,int n1,int n2){
+    if(root == NULL){
+        return;
+    }
+    vector<int>path1;
+    vector<int>path2;
+    LCAHelper(path1,n1,root);
+    LCAHelper(path2,n2,root);
+    int lca = -1;
+    for(int i = 0,j=0;i<path1.size()&& j<path2.size();i++){
+        if(path1[i] != path2[j]){
+            lca = path1[i];
+            return lca;
+        }
+    }
+    return lca;
+}
+
 
 
 

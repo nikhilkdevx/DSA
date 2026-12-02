@@ -315,6 +315,11 @@ class Graph{
 };
 
 // Revising Dijkstra's Algo
+void dijkstra(vector<vector<Edge>> graph,int src,int V){
+    priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>>pq;
+    vector<int>dist(V,INT_MAX);
+    
+}
 
 int main(){
     vector<vector<Edge>> graph(6);

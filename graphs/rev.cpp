@@ -5,6 +5,16 @@
 #include<stack>
 using namespace std;
 
+class Edge{
+    public:
+    int v;
+    int wt;
+
+    Edge(int v,int wt){
+        this->v = v;
+        this->wt = wt;
+    }
+}
 class Graph{
     int V;
     list<int>* l;
@@ -302,7 +312,7 @@ class Graph{
     }
 
     // Revising Dijkstra's Algo
-    
+
     
 };
 

@@ -255,7 +255,7 @@ bool LCAHelper(vector<int>&path,int n,Node* root){
 
 int LCA(Node* root,int n1,int n2){
     if(root == NULL){
-        return;
+        return -1;
     }
     vector<int>path1;
     vector<int>path2;
@@ -264,19 +264,16 @@ int LCA(Node* root,int n1,int n2){
     int lca = -1;
     for(int i = 0,j=0;i<path1.size()&& j<path2.size();i++){
         if(path1[i] != path2[j]){
-            lca = path1[i];
             return lca;
         }
+        lca = path1[i];
     }
     return lca;
 }
 
-
-
-
 int main(){
     vector<int>nodes = {1,2,4,-1,-1,5,-1,-1,3,6,-1,-1,7,-1,-1};
     Node* root = BuildTree(nodes);
-    kthLevel(root,3);
+    cout << LCA(root,4,6);
     return 0;
 }

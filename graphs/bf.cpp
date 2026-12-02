@@ -18,7 +18,7 @@ class Edge{
     }
 };
 
-void bellmanFord(vector<vector<Edge>> graph,int V,int src){
+void bellmanFord(vector<vector<Edge>> graph,int V,int src){ // O(V*E)
     vector<int>dist(V,INT_MAX);
     dist[src] = 0;
 
@@ -48,6 +48,8 @@ int main(){
     graph[2].push_back(Edge(3,2));
     graph[3].push_back(Edge(4,4));
     graph[4].push_back(Edge(1,-1));
-
+    bellmanFord(graph,V,0);
     return 0;
 }
+
+// Dry run for 4 taking it as src

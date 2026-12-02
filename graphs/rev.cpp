@@ -14,7 +14,7 @@ class Edge{
         this->v = v;
         this->wt = wt;
     }
-}
+};
 class Graph{
     int V;
     list<int>* l;
@@ -311,21 +311,23 @@ class Graph{
 
     }
 
-    // Revising Dijkstra's Algo
-
     
 };
 
+// Revising Dijkstra's Algo
+
 int main(){
-    Graph graph(6,false);
-    graph.addEdge(2,3);
-    graph.addEdge(3,1);
+    vector<vector<Edge>> graph(6);
+    graph[0].push_back(Edge(1,2));
+    graph[0].push_back(Edge(2,4));
 
-    graph.addEdge(4,0);
-    graph.addEdge(4,1);
+    graph[1].push_back(Edge(2,1));
+    graph[1].push_back(Edge(3,7));
 
-    graph.addEdge(5,0);
-    graph.addEdge(5,2);
-    graph.topoSort2();
+    graph[2].push_back(Edge(4,3));
+    graph[3].push_back(Edge(5,1));
+
+    graph[4].push_back(Edge(3,2));
+    graph[4].push_back(Edge(2,5));
     return 0;
 }

@@ -347,7 +347,7 @@ void bellman(vector<vector<Edge>> graph,int src,int V){
     for(int i = 0;i<V-1;i++){
         for(int u = 0;u<V;u++){
             for(auto e : graph[u]){
-                if(dist[e.v] > dist[u] + e.wt){
+                if(dist[u] != INT_MAX && dist[e.v] > dist[u] + e.wt){
                     dist[e.v] = dist[u] + e.wt;
                 }
             }
@@ -370,6 +370,6 @@ int main(){
     graph[2].push_back(Edge(3,2));
     graph[3].push_back(Edge(4,4));
     graph[4].push_back(Edge(1,-1));
-    bellman(graph,V,0);
+    bellman(graph,4,V);
     return 0;
 }

@@ -339,19 +339,21 @@ void dijkstra(vector<vector<Edge>> graph,int src,int V){
     cout << endl;
 }
 
+// Revising BellMan's Ford Algo
+void bellman(vector<vector<Edge>> graph,int src,int V){
+    
+}
+
 int main(){
-    vector<vector<Edge>> graph(6);
+    int V = 5;
+    vector<vector<Edge>> graph(V);
     graph[0].push_back(Edge(1,2));
     graph[0].push_back(Edge(2,4));
 
-    graph[1].push_back(Edge(2,1));
-    graph[1].push_back(Edge(3,7));
-
-    graph[2].push_back(Edge(4,3));
-    graph[3].push_back(Edge(5,1));
-
-    graph[4].push_back(Edge(3,2));
-    graph[4].push_back(Edge(2,5));
-    dijkstra(graph,3,6);
+    graph[1].push_back(Edge(2,-4));
+    graph[2].push_back(Edge(3,2));
+    graph[3].push_back(Edge(4,4));
+    graph[4].push_back(Edge(1,-1));
+    bellman(graph,V,0);
     return 0;
 }

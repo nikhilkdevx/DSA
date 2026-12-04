@@ -356,6 +356,6 @@ int main(){
     graph.addEdge(0,3,30);
     graph.addEdge(1,3,40);
     graph.addEdge(2,3,50);
-    graph.primsAlgo(0);
+    // graph.primsAlgo(0);
     return 0;
 }

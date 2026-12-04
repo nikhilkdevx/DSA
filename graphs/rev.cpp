@@ -33,6 +33,31 @@ class Graph{
         }
     }
 
+    void prims(int src){
+        priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>>pq;
+        vector<bool>mst(V,false);
+        pq.push(make_pair(0,src));
+        int ans = 0;
+
+        while(pq.size() > 0){
+            int u = pq.top().second;
+            int wt = pq.top().first;
+            pq.pop();
+
+            if(!mst[u]){
+                mst[u] = true;
+                ans += wt;
+                list<pair<int,int>> neighbours = l[u];
+                for(pair<int,int> n : neighbours ){
+                    int v = n.first;
+                    int currWt = n.second;
+                    pq.push(make_pair(currWt,v));
+                }
+            }
+        }
+        cout << "The MST of This graph is : " << ans << endl;
+    }
+};
     // Travsersals
 
 //     void bfs(){
@@ -347,7 +372,7 @@ class Graph{
 //         cout << d << " ";
 //     }
 //     cout << endl;
-};
+// };
 
 int main(){
     Graph graph(4);
@@ -356,6 +381,6 @@ int main(){
     graph.addEdge(0,3,30);
     graph.addEdge(1,3,40);
     graph.addEdge(2,3,50);
-    // graph.primsAlgo(0);
+    graph.prims(0);
     return 0;
 }

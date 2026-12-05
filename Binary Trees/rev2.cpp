@@ -271,9 +271,41 @@ int LCA(Node* root,int n1,int n2){
     return lca;
 }
 
+int distToNode(Node* root , int  n){
+    if(root == NULL){
+        return -1;
+    }
+
+    if(root->data == n){
+        return 1;
+    }
+
+    int inLeft = distToNode(root->left,n);
+    if(inLeft != -1){
+        return inLeft + 1;
+    }
+
+    int inRight = distToNode(root->right,n);
+    if(inRight != -1){
+        return inRight + 1;
+    }
+
+    return -1;
+}
+
+int calDist(Node* root , int n1,int n2){
+    if(root == NULL){
+        return 0;
+    }
+
+    int leftDist = distToNode(root->left,n1);
+    int rightDist = distToNode(root->right,n2);
+    return leftDist + rightDist;
+}
+
 int main(){
     vector<int>nodes = {1,2,4,-1,-1,5,-1,-1,3,6,-1,-1,7,-1,-1};
     Node* root = BuildTree(nodes);
-    cout << LCA(root,4,6);
+    cout << calDist(root,8,9);
     return 0;
 }

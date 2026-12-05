@@ -12,19 +12,19 @@ class DisjointSet{
     DisjointSet(int n){
         this->n;
         for(int i = 0;i<n;i++){
-            par[i] = i;
-            rank[i] = 0;
+            par.push_back(i);
+            rank.push_back(0);
         }
     }
 
     int find(int x){
-        if(par[x] = x){
+        if(par[x] == x){
             return x;
         }
-        return find(par[x]);
+        return par[x] =  find(par[x]); // path compression optimization
     }
 
-    int unionByRank(int a , int b){
+    void unionByRank(int a , int b){
         int parA = find(a);
         int parB = find(b);
 
@@ -37,8 +37,23 @@ class DisjointSet{
             par[parA] = parB;
         }
     }
+
+    void getInfo(){
+        for(int i = 0;i<n;i++){
+            cout << i << ": " << par[i] << "," << rank[i] << endl;
+        }
+    }
 };
 
 int main(){
-
+    DisjointSet dj(6);
+    dj.unionByRank(0,2);
+    cout << dj.find(2) <<  endl;
+    dj.unionByRank(1,3);
+    dj.unionByRank(2,5);
+    dj.unionByRank(0,3);
+    cout << dj.find(2) << endl;
+    dj.unionByRank(0,4);
+    dj.getInfo();
+    return 0;
 }

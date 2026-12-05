@@ -271,6 +271,25 @@ int LCA(Node* root,int n1,int n2){
     return lca;
 }
 
+Node* LCAMinDist(Node* root , int n1,int n2){
+    if(root == NULL){
+        return NULL;
+    }
+    if(root->data == n1){
+        return root;
+    }
+    if(root->data == n2){
+        return root;
+    }
+    Node* left = LCAMinDist(root->left,n1,n2);
+    Node* right = LCAMinDist(root->right,n1,n2);
+    if(left != NULL && right != NULL){
+        return root;
+    }
+
+    return left == NULL ? right : left ;
+}
+
 int distToNode(Node* root , int  n){
     if(root == NULL){
         return -1;
@@ -297,10 +316,37 @@ int calDist(Node* root , int n1,int n2){
     if(root == NULL){
         return 0;
     }
+    Node* lca = LCAMinDist(root,n1,n2);
 
-    int leftDist = distToNode(root->left,n1);
-    int rightDist = distToNode(root->right,n2);
+    int leftDist = distToNode(lca,n1);
+    int rightDist = distToNode(lca,n2);
     return leftDist + rightDist;
+}
+
+static int count = 0;
+bool kthAncestor(Node* root , int k,int targetNode){
+    if(root == NULL){
+        return false;
+    }
+
+    if(root->data == targetNode){
+        count++;
+        return true;
+    }
+
+    bool inLeft = kthAncestor(root->left,k,targetNode);
+    if(inLeft){
+        count++;
+        return true;
+    }
+
+    bool inRight = kthAncestor(root->right,k,targetNode);
+    if(inRight){
+        count ++;
+        return true;
+    }
+    return false;
+
 }
 
 int main(){

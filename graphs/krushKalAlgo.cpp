@@ -58,8 +58,9 @@ class Graph{
         edges.push_back(Edge(u,v,wt));
     }
 
-    void kruskals(){
+    void kruskals(){ // O(E logE)
         sort(edges.begin(),edges.end(),[](Edge &a,Edge &b){return a.wt < b.wt ;});
+        //O(E logE)
         int minCost = 0;
         int count = 0;
         for(int i = 0;i<edges.size() && count < V-1;i++){

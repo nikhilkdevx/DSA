@@ -323,35 +323,28 @@ int calDist(Node* root , int n1,int n2){
     return leftDist + rightDist;
 }
 
-static int count = 0;
-bool kthAncestor(Node* root , int k,int targetNode){
+int kthAncestor(Node* root , int k,int targetNode){
     if(root == NULL){
-        return false;
+        return -1;
     }
 
     if(root->data == targetNode){
-        count++;
-        return true;
+        return 0;
     }
 
-    bool inLeft = kthAncestor(root->left,k,targetNode);
-    if(inLeft){
-        count++;
-        return true;
+    int inLeft = kthAncestor(root->left,k,targetNode);
+    int inRight = kthAncestor(root->right,k,targetNode);
+    int validVal = inLeft == -1 ? inRight : inLeft;
+    if(validVal + 1 == k){
+        cout << "Ancestor is" << root->data << endl;
     }
-
-    bool inRight = kthAncestor(root->right,k,targetNode);
-    if(inRight){
-        count ++;
-        return true;
-    }
-    return false;
+    return validVal+1;
 
 }
 
 int main(){
     vector<int>nodes = {1,2,4,-1,-1,5,-1,-1,3,6,-1,-1,7,-1,-1};
     Node* root = BuildTree(nodes);
-    cout << calDist(root,8,9);
+    kthAncestor(root,2,4);
     return 0;
 }

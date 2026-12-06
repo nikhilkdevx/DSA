@@ -336,15 +336,27 @@ int kthAncestor(Node* root , int k,int targetNode){
     int inRight = kthAncestor(root->right,k,targetNode);
     int validVal = inLeft == -1 ? inRight : inLeft;
     if(validVal + 1 == k){
-        cout << "Ancestor is" << root->data << endl;
+        cout << "Ancestor is " << root->data << endl;
     }
     return validVal+1;
 
 }
 
+int sumTree(Node* root){
+    if(root == NULL){
+        return 0;
+    }
+    int leftSum = sumTree(root->left);
+    int rightSum = sumTree(root->right);
+    int currVal = root->data;
+    root->data = leftSum + rightSum;
+    return leftSum + rightSum + currVal;
+}
+
 int main(){
-    vector<int>nodes = {1,2,4,-1,-1,5,-1,-1,3,6,-1,-1,7,-1,-1};
+    vector<int>nodes = {1,2,4,-1,-1,5,-1,-1,3,-1,6,-1,-1};
     Node* root = BuildTree(nodes);
-    kthAncestor(root,2,4);
+    sumTree(root);
+    inorder(root);
     return 0;
 }

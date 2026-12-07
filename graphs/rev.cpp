@@ -2,6 +2,7 @@
 #include <vector>
 #include <list>
 #include<queue>
+#include<algorithm>
 #include<stack>
 using namespace std;
 
@@ -21,11 +22,49 @@ class Edge{
 class Graph{
     public:
     vector<Edge>edges;
+    int n;
+    vector<int>par;
+    vector<int>rank;
+    Graph(int n){
+        this->n = n;
 
-    Graph(int u,int v,int wt){
+        for(int i = 0;i<n;i++){
+            par.push_back(i);
+            rank.push_back(0);
+        }
+    }
+
+    void addEdge(int u ,int v,int wt){
         edges.push_back(Edge(u,v,wt));
     }
-}
+
+    int find(int x){
+        if(par[x] == x){
+            return x;
+        }
+        return par[x] = find(par[x]);
+    }
+
+    void unionByRank(int a,int b){
+        int parA = find(a);
+        int parB = find(b);
+        if(rank[a] == rank[b]){
+            par[parB] = parA;
+            rank[parA]++;
+        } else if(rank[a] > rank[b]){
+            par[parB] = parA; 
+        } else {
+            par[parA] = parB; 
+        }
+    }
+
+    void krushKals(){
+        sort(edges.begin(),edges.end(),[](Edge &a,Edge &b){return a.wt < b.wt;});
+    
+    
+    
+    }
+};
 // class Graph{
 //     int V;
 //     list<pair<int,int>>* l;
@@ -69,9 +108,6 @@ class Graph{
 //         cout << "The MST of This graph is : " << ans << endl;
 //     }
 // };
-class Graph{
-
-}
     // Travsersals
 
 //     void bfs(){

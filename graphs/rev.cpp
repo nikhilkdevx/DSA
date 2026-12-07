@@ -61,12 +61,14 @@ class Graph{
     void krushKals(){
         sort(edges.begin(),edges.end(),[](Edge &a,Edge &b){return a.wt < b.wt;});
         int minCost = 0;
-        for(int i = 0;i<edges.size();i++){
+        int count = 0;
+        for(int i = 0;i<edges.size() && count < n-1 ;i++){
             int parA = find(edges[i].u);
             int parB = find(edges[i].v);
             if(par[parA] != par[parB]){
                 unionByRank(edges[i].u,edges[i].v);
                 minCost += edges[i].wt;
+                count++;
             }
         }
     

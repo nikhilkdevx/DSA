@@ -32,8 +32,21 @@ int fibTb(int n){
     return dp[n]; 
 }
 
+// climbing Upstairs Problem
+int ways(int n,vector<int>dp){
+    if(n == 0 || n == 1){
+        return 1;
+    }
+    if(dp[n] != -1){
+        return dp[n];
+    }
+    return ways(n-1,dp) + ways(n-2,dp);
+}
+
 int main(){
-    int n = 5;
+    int n = 4;
     vector<int>dp(n+1,-1);
-    cout << fibonacciDP(n,dp) << endl;;
+    // cout << fibonacciDP(n,dp) << endl;
+    cout << ways(n,dp) << endl;
+    return 0;
 }

@@ -8,7 +8,7 @@ int fibonacci(int n){ // Normal Code with (O(2^n)) time complexity
     }
     return fibonacci(n-1) + fibonacci (n-2);
 }
-
+// Memoization Dp App.
 int fibonacciDP(int n,vector<int>&dp){ // Optimized Code with (O(n)) time complexity
     if( n == 0 || n == 1){
         return n;
@@ -16,9 +16,11 @@ int fibonacciDP(int n,vector<int>&dp){ // Optimized Code with (O(n)) time comple
     if(dp[n] != -1){
         return dp[n];
     }
-    dp[n] = fibonacci(n-1) + fibonacci (n-2);
+    dp[n] = fibonacciDP(n-1,dp) + fibonacciDP(n-2,dp);
     return dp[n];
 }
+
+// Tabulation Dp App.
 
 int main(){
     int n = 5;

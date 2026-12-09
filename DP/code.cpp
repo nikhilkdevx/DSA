@@ -81,8 +81,8 @@ int wayToClimbTb(int n){
     return dp[n];
 }
 
-// 0-1 KnapSack
-int knapSack(vector<int> &val,vector<int> &wt, int W,int n){ // Rec Based O(2^n)
+// 0-1 knapSackRec
+int knapSackRec(vector<int> &val,vector<int> &wt, int W,int n){ // Rec Based O(2^n)
     if(n == 0 || W == 0){
         return 0;
     }
@@ -92,22 +92,43 @@ int knapSack(vector<int> &val,vector<int> &wt, int W,int n){ // Rec Based O(2^n)
 
     if(itemWt <= W){ // valid wt
         // include
-        int include = knapSack(val,wt,W-itemWt, n-1) + itemVal; 
+        int include = knapSackRec(val,wt,W-itemWt, n-1) + itemVal; 
         
         // exclude
-        int exclude = knapSack(val,wt,W,n-1);
+        int exclude = knapSackRec(val,wt,W,n-1);
         return max(include,exclude);
 
     } else {
-        return knapSack(val,wt,W,n-1);
+        return knapSackRec(val,wt,W,n-1);
     }
 }
+// Memoization
+int knapSackMem(vector<int> &val,vector<int> &wt, int W,int n){ // Rec Based O(2^n)
+    if(n == 0 || W == 0){
+        return 0;
+    }
 
+    int itemWt = wt[n-1];
+    int itemVal = val[n-1];
+
+    if(itemWt <= W){ // valid wt
+        // include
+        int include = knapSackMem(val,wt,W-itemWt, n-1) + itemVal; 
+        
+        // exclude
+        int exclude = knapSackMem(val,wt,W,n-1);
+        return max(include,exclude);
+
+    } else {
+        return knapSackMem(val,wt,W,n-1);
+    }
+}
 int main(){
     vector<int> val = {15,14,10,45,30};
     vector<int> wt = {2,5,1,3,4};
     int W = 7;
     int n = 5;
-    cout << knapSack(val,wt,W,n) << endl;
+    vector<vector<int>>dp(n+1,vector<int>(W+1,-1));
+    cout << knapSackRec(val,wt,W,n) << endl;
     return 0;
 }

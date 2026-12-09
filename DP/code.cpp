@@ -82,15 +82,14 @@ int wayToClimbTb(int n){
 }
 
 // 0-1 KnapSack
-int knapSack(vector<int> &val,vector<int> &wt, int W,int n){
-    if(W == 0){
+int knapSack(vector<int> &val,vector<int> &wt, int W,int n){ // Rec Based O(2^n)
+    if(n == 0 || W == 0){
         return 0;
     }
-    if(n == 0){
-        return 0;
-    }
+
     int itemWt = wt[n-1];
     int itemVal = val[n-1];
+
     if(itemWt <= W){ // valid wt
         // include
         int include = knapSack(val,wt,W-itemWt, n-1) + itemVal; 
@@ -98,7 +97,7 @@ int knapSack(vector<int> &val,vector<int> &wt, int W,int n){
         // exclude
         int exclude = knapSack(val,wt,W,n-1);
         return max(include,exclude);
-        
+
     } else {
         return knapSack(val,wt,W,n-1);
     }
@@ -109,6 +108,6 @@ int main(){
     vector<int> wt = {2,5,1,3,4};
     int W = 7;
     int n = 5;
-  
+    cout << knapSack(val,wt,W,n) << endl;
     return 0;
 }

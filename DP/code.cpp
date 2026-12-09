@@ -102,26 +102,29 @@ int knapSackRec(vector<int> &val,vector<int> &wt, int W,int n){ // Rec Based O(2
         return knapSackRec(val,wt,W,n-1);
     }
 }
-// Memoization
-int knapSackMem(vector<int> &val,vector<int> &wt, int W,int n){ // Rec Based O(2^n)
+// Memoization O(n*W)
+int knapSackMem(vector<int> &val,vector<int> &wt, int W,int n,vector<vector<int>>&dp){ // Rec Based O(2^n)
     if(n == 0 || W == 0){
         return 0;
     }
-
+    if(dp[n][W] != -1){
+        return dp[n][W];
+    }
     int itemWt = wt[n-1];
     int itemVal = val[n-1];
 
     if(itemWt <= W){ // valid wt
         // include
-        int include = knapSackMem(val,wt,W-itemWt, n-1) + itemVal; 
+        int include = knapSackMem(val,wt,W-itemWt, n-1,dp) + itemVal; 
         
         // exclude
-        int exclude = knapSackMem(val,wt,W,n-1);
-        return max(include,exclude);
+        int exclude = knapSackMem(val,wt,W,n-1,dp);
+        dp[n][W] = max(include,exclude);
 
     } else {
-        return knapSackMem(val,wt,W,n-1);
+        dp[n][W] = knapSackMem(val,wt,W,n-1,dp);
     }
+    return dp[n][W];
 }
 int main(){
     vector<int> val = {15,14,10,45,30};
@@ -129,6 +132,6 @@ int main(){
     int W = 7;
     int n = 5;
     vector<vector<int>>dp(n+1,vector<int>(W+1,-1));
-    cout << knapSackRec(val,wt,W,n) << endl;
+    cout << knapSackMem(val,wt,W,n,dp) << endl;
     return 0;
 }

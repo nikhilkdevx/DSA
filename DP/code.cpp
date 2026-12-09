@@ -81,6 +81,9 @@ int wayToClimbTb(int n){
     return dp[n];
 }
 
+// 0-1 KnapSack
+
+
 int main(){
     int n = 5;
     vector<int>dp(n+1,-1);

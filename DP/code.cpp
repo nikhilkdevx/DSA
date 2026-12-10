@@ -171,5 +171,6 @@ bool targetSumTb(vector<int> nums,int target){
 int main(){
     vector<int>nums = {4,2,7,1,3};
     int n = nums.size();
+    cout << targetSumTb(nums,7) << endl;
     return 0;
 }

@@ -40,7 +40,27 @@ int knapSackMem(vector<int>wt,vector<int>val,int n,int W,vector<vector<int>>&dp)
 
 // Tabulation --> O(n*W)
 int knapSackTb(vector<int>wt,vector<int>val,int n,int W){
-    return 0;
+    vector<vector<int>>dp(n+1,vector<int>(W+1,0));
+    for(int i = 1;i<n+1;i++){
+        int itemWt = wt[i-1];
+        int itemVal = val[i-1];
+        for(int j = 1;j<W+1;j++){
+            if(itemWt <= j){
+                dp[i][j] = max(dp[i-1][j-itemWt] + itemVal,dp[i-1][j]);
+            } else {
+                dp[i][j] = dp[i-1][j];
+            }
+        }
+    }
+
+    for(int i = 0;i<n+1;i++){
+        for(int j = 0;j<W+1;j++){
+            cout << dp[i][j] << " ";
+        }
+        cout << endl;
+    }
+    
+    return dp[n][W];
 }
 
 int main(){
@@ -50,6 +70,7 @@ int main(){
     int n = 5;
     vector<vector<int>>dp(n+1,vector<int>(W+1,-1));
     // cout << knapSackRec(wt,val,n,W) << endl;
-    cout << knapSackMem(wt,val,n,W,dp) << endl;
+    // cout << knapSackMem(wt,val,n,W,dp) << endl;
+    cout << knapSackTb(wt,val,n,W) << endl;
     return 0;
 }

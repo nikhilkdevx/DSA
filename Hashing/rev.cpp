@@ -23,6 +23,7 @@ class Node{
 };
 
 class HashTable{
+    public:
     Node**table;
     int totalSize;
     int currSize;
@@ -62,7 +63,7 @@ class HashTable{
         delete [] oldTable;
 
     }
-    public:
+    
 
     HashTable(int size = 5){
         currSize = 0;
@@ -77,6 +78,7 @@ class HashTable{
         int idx = hashFunction(key);
         Node* newNode = new Node(key,val);
         newNode->next = table[idx];
+        table[idx] = newNode;
         currSize++;
 
         double lambda = currSize / (double)totalSize;
@@ -134,14 +136,55 @@ class HashTable{
         
     }
 
+    void print (){
+        for(int i = 0;i<totalSize;i++){
+            cout << "idx" << i << "->";
+            Node* temp = table[i];
+            while(temp != NULL){
+                cout << temp->key << " : " << temp->val << endl;
+                temp = temp->next;
+            }
+            
+        }
+    }
+    
+    ~HashTable(){
+    for(int i = 0; i < totalSize; i++){
+        delete table[i];
+    }
+
+    delete[] table;
+    }
+
 
 
 };
 
 int main(){
-    HashTable table(6);
-    table.insert("Delhi",100);
-    table.insert("Mumbai",200);
+    HashTable table(2);
+
+    // Testing insertion
+    table.insert("Delhi", 100);
+    table.insert("Mumbai", 200);
+
+    // Triggering rehashing
+    table.insert("Patna", 300);
+
+    cout << "Total size: " << table.totalSize << endl;
+    cout << "Current size: " << table.currSize << endl;
+
+    // Testing search
+    cout << table.search("Delhi") << endl;
+    cout << table.search("Mumbai") << endl;
+    cout << table.search("Patna") << endl;
+
+    // Testing removal
+    table.remove("Mumbai");
+
+    cout << table.exists("Mumbai") << endl;
     cout << table.exists("Delhi") << endl;
+    cout << table.totalSize << endl;
+    // cout << table.currSize << endl;
+
     return 0;
 }

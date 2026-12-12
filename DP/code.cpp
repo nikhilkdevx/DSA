@@ -187,6 +187,11 @@ int unboundedKnapSack(vector<int> &val,vector<int> &wt, int W,int n){
     return dp[n][W];
 }
 
+// Variations of Unbounded KnapSack
+// Coin Change
+// Rod Cutting
+
+
 int main(){
     vector<int>wt = {2,5,1,3,4};
     vector<int>val = {15,14,10,45,30};

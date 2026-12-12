@@ -63,14 +63,64 @@ int knapSackTb(vector<int>wt,vector<int>val,int n,int W){
     return dp[n][W];
 }
 
+// Target Sum SubSet
+int targetSumMem(vector<vector<int>>&dp,int target,vector<int>nums,int n){
+    
+    if(target == 0){
+        return 0;
+    }
+    if(n == 0){
+        return -1;
+    }
+    if(dp[n][target] != -1){
+        return dp[n][target];
+    }
+    int currNum = nums[n-1];
+    if(currNum <= target){
+        // include
+        int include = targetSumMem(dp,target-nums[n-1],nums,n-1);
+        if(include == 0){
+            include = target;
+        }
+        // exclude
+        int exclude = targetSumMem(dp,target,nums,n-1);
+        if(exclude == 0){
+            exclude = target;
+        }
+        dp[n][target] = max(include,exclude);
+    } else {
+        // exclude
+        dp[n][target] = targetSumMem(dp,target,nums,n-1);
+    }
+    return dp[n][target];
+}
+
+bool targetSumHelper(vector<vector<int>>&dp,int target,int n){
+
+    return dp[n][target] == target;
+}
+
 int main(){
-    vector<int>wt = {2,5,1,3,4};
-    vector<int>val = {15,14,10,45,30};
-    int W = 7;
-    int n = 5;
-    vector<vector<int>>dp(n+1,vector<int>(W+1,-1));
-    // cout << knapSackRec(wt,val,n,W) << endl;
-    // cout << knapSackMem(wt,val,n,W,dp) << endl;
-    cout << knapSackTb(wt,val,n,W) << endl;
+    // vector<int>wt = {2,5,1,3,4};
+    // vector<int>val = {15,14,10,45,30};
+    // int W = 7;
+    // int n = 5;
+    // vector<vector<int>>dp(n+1,vector<int>(W+1,-1));
+    // // cout << knapSackRec(wt,val,n,W) << endl;
+    // // cout << knapSackMem(wt,val,n,W,dp) << endl;
+    // cout << knapSackTb(wt,val,n,W) << endl;
+    vector<int>nums = {1,2,5,7};
+    int target = 7;
+    int n = nums.size();
+    vector<vector<int>>dp(n+1,vector<int>(target+1,-1));
+    targetSumMem(dp,target,nums,n);
+    // for(int i = 0;i<n+1;i++){
+    //     for(int j = 0;j<target+1;j++){
+    //         cout << dp[i][j] << " ";
+
+    //     }
+    //     cout << endl;
+    // }
+    cout << targetSumHelper(dp,target,n);
     return 0;
 }

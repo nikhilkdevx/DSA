@@ -3,6 +3,7 @@
 #include<string>
 #include<unordered_map>
 #include<unordered_set>
+#include<unordered_set>
 using namespace std; 
 
 // class Node{
@@ -209,9 +210,41 @@ bool validAna(string s1,string s2){
 
 }
 
+// Union & InterSection
+void uni(vector<int>num1,vector<int>num2){
+    unordered_set<int>s;
+    for(int i = 0;i<num1.size();i++){
+        s.insert(num1[i]);
+    }
+
+    for(int i = 0;i<num2.size();i++){
+        s.insert(num2[i]);
+    }
+
+    for(auto i : s){
+        cout << i << " ";
+    }
+    cout << endl;
+}
+
+void inter(vector<int>num1,vector<int>num2){
+    unordered_set<int>s;
+    for(int i = 0;i<num1.size();i++){
+        s.insert(num1[i]);
+    }
+
+    for(int i = 0;i<num2.size();i++){
+        if(s.count(num2[i]) == 1){
+            cout << num2[i] << " ";
+            s.erase(num2[i]); 
+        }
+    }
+}
+
 int main(){
-    string s = "race";
-    string t = "care";
-    cout << validAna(s,t);
+    vector<int>num1 = {7,3,9};
+    vector<int>num2 = {6,3,9,2,9,4};
+    // uni(num1,num2);
+    inter(num1,num2);
     return 0;
 }

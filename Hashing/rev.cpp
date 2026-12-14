@@ -177,8 +177,41 @@ void majorityEle(vector<int>nums){
     }
 }
 
+// Valid Anagram
+bool validAna(string s1,string s2){
+    int s = s1.size();
+    int t = s2.size();
+    if(s != t){
+        return false;
+    }
+    unordered_map<char,int>mp;
+    for(int i = 0;i<s;i++){
+        mp[s1[i]]++;
+    }
+
+    for(int i = 0;i<t;i++){
+        if(mp.count(s2[i]) == 0){
+            return false;
+        }
+        if(mp.count(s2[i]) == 1){
+            mp[s2[i]]--;
+        }
+        if(mp[s2[i]] == 0){
+            mp.erase(s2[i]);
+        }
+    }
+
+    if(!mp.empty()){
+        return false;
+    }
+    
+    return true;
+
+}
+
 int main(){
-    vector<int>nums = {1,3,2,5,1,3,1,5,1};
-    majorityEle(nums);
+    string s = "race";
+    string t = "care";
+    cout << validAna(s,t);
     return 0;
 }

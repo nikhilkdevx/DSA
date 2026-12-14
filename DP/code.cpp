@@ -238,7 +238,7 @@ int lcsRec(string str1 , string str2){
     }
 }
 
-// LCS (Memoization)
+// LCS (Memoization) O(n*m)
 int lcsRecMem(string s1,string s2,vector<vector<int>>&s){
     int n = s1.size();
     int m = s2.size();
@@ -261,8 +261,19 @@ int lcsRecMem(string s1,string s2,vector<vector<int>>&s){
 }
 
 int lcsRecTb(string str1,string str2){
-    vector<vector<int>>s(str1.size()+1,vector<int>(str2.size()+1,-1));
-
+    vector<vector<int>>s(str1.size()+1,vector<int>(str2.size()+1,0));
+    int n = str1.size();
+    int m = str2.size();
+    for(int i = 1;i<n+1;i++){
+        for(int j = 1;j<m+1;j++){
+            if(str1[i-1] == str2[j-1]){
+                s[i][j] = s[i-1][j-1] + 1;
+            } else {
+                s[i][j] = max(s[i-1][j],s[i][j-1]); 
+            }
+        }
+    }
+    return s[n][m];
 }
 
 int main(){
@@ -270,6 +281,7 @@ int main(){
     string str2 = "abedg";
     vector<vector<int>>s(str1.size()+1,vector<int>(str2.size()+1,-1));
     // cout << lcsRec(str1,str2) << endl;
-    cout << lcsRecMem(str1,str2,s) << endl;
+    // cout << lcsRecMem(str1,str2,s) << endl;
+    cout << lcsRecTb(str1,str2);
     return 0;
 }

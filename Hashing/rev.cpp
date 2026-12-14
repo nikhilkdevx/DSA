@@ -163,9 +163,22 @@ using namespace std;
 // };
 
 // Majority Element
+void majorityEle(vector<int>nums){
+    int n = nums.size();
+    unordered_map<int,int>mp;
+    for(int i = 0;i<n;i++){
+        mp[nums[i]]++;
+    }
+
+    for(auto i : mp){
+        if(i.second > n/3){
+            cout << i.first << endl;
+        }
+    }
+}
 
 int main(){
     vector<int>nums = {1,3,2,5,1,3,1,5,1};
-
+    majorityEle(nums);
     return 0;
 }

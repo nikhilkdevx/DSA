@@ -218,11 +218,58 @@ int rodCut(vector<int>price,vector<int>len,int n,int rodLen){
 
 }
 
+// Longest Common Subsequence [Rec O(2^n+m)]
+int lcsRec(string str1 , string str2){
+
+    int n = str1.size();
+    int m = str2.size();
+
+    if(n == 0 || m == 0){
+        return 0;
+    }
+    // Last Chars are Equal
+    if(str1[n-1] == str2[m-1]){
+        return 1 + lcsRec(str1.substr(0,n-1),str2.substr(0,m-1));
+    } else {
+        // Last Char's Are Not Equal
+        int ans1 = lcsRec(str1.substr(0,n-1),str2);
+        int ans2 = lcsRec(str1,str2.substr(0,m-1));
+        return max(ans1,ans2);
+    }
+}
+
+// LCS (Memoization)
+int lcsRecMem(string s1,string s2,vector<vector<int>>&s){
+    int n = s1.size();
+    int m = s2.size();
+    if(n == 0 || m == 0){
+        return 0;
+    }
+    if(s[n][m] != -1){
+        return s[n][m];
+    }
+    if(s1[n-1] == s2[m-1]){
+        s[n][m] = lcsRecMem(s1.substr(0,n-1),s2.substr(0,m-1),s) + 1;
+        return s[n][m];
+    } else {
+        int ans1 = lcsRecMem(s1.substr(0,n-1),s2,s);
+        int ans2 = lcsRecMem(s1,s2.substr(0,m-1),s);
+        s[n][m] = max(ans1,ans2);
+        return s[n][m];
+    }
+
+}
+
+int lcsRecTb(string str1,string str2){
+    vector<vector<int>>s(str1.size()+1,vector<int>(str2.size()+1,-1));
+
+}
+
 int main(){
-    vector<int>price = {1,5,8,9,10,17,17,20};
-    vector<int>len = {1,2,3,4,5,6,7,8};
-    int n = price.size();
-    int rodLen = 8;
-    cout << rodCut(price,len,n,rodLen);
+    string str1 = "abcdge";
+    string str2 = "abedg";
+    vector<vector<int>>s(str1.size()+1,vector<int>(str2.size()+1,-1));
+    // cout << lcsRec(str1,str2) << endl;
+    cout << lcsRecMem(str1,str2,s) << endl;
     return 0;
 }

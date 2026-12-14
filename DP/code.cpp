@@ -190,13 +190,39 @@ int unboundedKnapSack(vector<int> &val,vector<int> &wt, int W,int n){
 // Variations of Unbounded KnapSack
 // Coin Change
 // Rod Cutting
+int rodCut(vector<int>price,vector<int>len,int n,int rodLen){
+    vector<vector<int>>dp(n+1,vector<int>(rodLen + 1,0));
 
+    for(int i = 1;i<n+1;i++){
+        int currPrice = price[i-1];
+        int currLen = len[i-1];
+        for(int j = 1;j<rodLen+1;j++){
+            if(currLen <= j){
+                int include = dp[i][j-currLen] + currPrice;
+                int exclude = dp[i-1][j];
+                dp[i][j] = max(include,exclude);
+            } else {
+                dp[i][j] = dp[i-1][j];
+            }
+        }
+    }
+
+    for(int i = 0;i<n+1;i++){
+        for(int j = 0;j<rodLen+1;j++){
+            cout << dp[i][j] << " ";
+        }
+        cout << endl;
+    }
+
+    return dp[n][rodLen];
+
+}
 
 int main(){
-    vector<int>wt = {2,5,1,3,4};
-    vector<int>val = {15,14,10,45,30};
-    int W = 7;
-    int n = 5;
-    cout << unboundedKnapSack(val,wt,W,n) << endl;
+    vector<int>price = {1,5,8,9,10,17,17,20};
+    vector<int>len = {1,2,3,4,5,6,7,8};
+    int n = price.size();
+    int rodLen = 8;
+    cout << rodCut(price,len,n,rodLen);
     return 0;
 }

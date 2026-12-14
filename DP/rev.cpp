@@ -64,8 +64,7 @@ int knapSackTb(vector<int>wt,vector<int>val,int n,int W){
 }
 
 // Target Sum SubSet
-int targetSumMem(vector<vector<int>>&dp,int target,vector<int>nums,int n){
-    
+int targetSumMem(vector<vector<int>>&dp,int target,vector<int>&nums,int n){
     if(target == 0){
         return 0;
     }
@@ -79,14 +78,8 @@ int targetSumMem(vector<vector<int>>&dp,int target,vector<int>nums,int n){
     if(currNum <= target){
         // include
         int include = targetSumMem(dp,target-nums[n-1],nums,n-1);
-        if(include == 0){
-            include = target;
-        }
         // exclude
         int exclude = targetSumMem(dp,target,nums,n-1);
-        if(exclude == 0){
-            exclude = target;
-        }
         dp[n][target] = max(include,exclude);
     } else {
         // exclude

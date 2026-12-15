@@ -276,12 +276,35 @@ int lcsRecTb(string str1,string str2){
     return s[n][m];
 }
 
+string lcsMem(string str1,string str2,vector<vector<string>>&dp){
+    int n = str1.size();
+    int m = str2.size();
+    if(n == 0 || m == 0){
+        return "";
+    }
+    if(dp[n][m] != ""){
+        return dp[n][m];
+    }
+    if(str1[n-1] == str2[m-1]){
+        dp[n][m] = str1[n-1] + lcsMem(str1.substr(0,n-1),str2.substr(0,m-1),dp);
+        
+    } else {
+        string ans1 = lcsMem(str1.substr(0,n-1),str2,dp);
+        string ans2 = lcsMem(str1,str2.substr(0,m-1),dp);
+        dp[n][m] = ans1.length() >= ans2.length() ? ans1 : ans2;
+        
+    }
+    return dp[n][m];
+}
+
 int main(){
-    string str1 = "abcdge";
-    string str2 = "abedg";
-    vector<vector<int>>s(str1.size()+1,vector<int>(str2.size()+1,-1));
+    string str1 = "abcde";
+    string str2 = "abdge";
+    vector<vector<string>>dp(str1.size()+1,vector<string>(str2.size()+1,""));
     // cout << lcsRec(str1,str2) << endl;
     // cout << lcsRecMem(str1,str2,s) << endl;
-    cout << lcsRecTb(str1,str2);
+    // cout << lcsRecTb(str1,str2);
+    cout << lcsMem(str1,str2,dp) << endl;
+
     return 0;
 }

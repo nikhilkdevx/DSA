@@ -241,10 +241,34 @@ void inter(vector<int>num1,vector<int>num2){
     }
 }
 
+// Itinerary From Tickets
+void itn(unordered_map<string,string>tickets){
+    unordered_set<string>to;
+    for(auto i : tickets){
+        to.insert(i.second);
+    }
+
+    string st = "";
+    for(auto i : tickets){
+        if(to.count(i.first) == 0){
+            st = i.first;
+        }
+    }
+
+    cout << st << "->";
+    while(tickets.count(st)){
+        cout << tickets[st] << "->";
+        st = tickets[st];
+    }
+    cout << "Destination Arrived\n";
+}
+
 int main(){
-    vector<int>num1 = {7,3,9};
-    vector<int>num2 = {6,3,9,2,9,4};
-    // uni(num1,num2);
-    inter(num1,num2);
+    unordered_map<string , string> tickets;
+    tickets["Chennai"] = "Bengaluru";
+    tickets["Mumbai"] = "Delhi";
+    tickets["Goa"] = "Chennai";
+    tickets["Delhi"] = "Goa";
+    itn(tickets);
     return 0;
 }

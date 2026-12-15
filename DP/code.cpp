@@ -1,5 +1,7 @@
 #include<iostream>
+#include<unordered_set>
 #include<vector>
+#include<algorithm>
 using namespace std;
 
 int fibonacci(int n){ // Normal Code with (O(2^n)) time complexity
@@ -316,14 +318,32 @@ int lcsubTb(string str1,string str2){
     return ans;
 }
 
+// Longest incresing SubSequence
+int LIS(vector<int>arr){
+    unordered_set<int>s(arr.begin(),arr.end());
+    vector<int>arr2(s.begin(),s.end());
+    sort(arr2.begin(),arr2.end());
+
+    // LCS =>LIS
+    int n = arr.size();
+    int m = arr2.size();
+    vector<vector<int>>dp(n+1,vector<int>(m+1,0));
+    for(int i = 1;i<n+1;i++){
+        for(int j = 1;j<m+1;j++){
+            if(arr[n-1] == arr2[m-1]){
+                dp[i][j] = dp[i-1][j-1] + 1;
+            } else {
+                int ans1 = dp[i-1][j];
+                int ans2 = dp[i][j-1];
+                dp[i][j] = max(ans1,ans2);
+            }
+        }
+    }
+    return dp[n][m];
+}
+
 int main(){
-    string str1 = "abcde";
-    string str2 = "abgce";
-    vector<vector<string>>dp(str1.size()+1,vector<string>(str2.size()+1,"-1"));
-    // cout << lcsRec(str1,str2) << endl;
-    // cout << lcsRecMem(str1,str2,s) << endl;
-    // cout << lcsRecTb(str1,str2);
-    cout << lcsubTb(str1,str2);
+    vector<int>arr = {50,3,10,7,40,80};
 
     return 0;
 }

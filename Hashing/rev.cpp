@@ -263,12 +263,10 @@ void itn(unordered_map<string,string>tickets){
     cout << "Destination Arrived\n";
 }
 
+// Largest Subarr with sum 0
+
+
 int main(){
-    unordered_map<string , string> tickets;
-    tickets["Chennai"] = "Bengaluru";
-    tickets["Mumbai"] = "Delhi";
-    tickets["Goa"] = "Chennai";
-    tickets["Delhi"] = "Goa";
-    itn(tickets);
+    vector<int>nums = {15,-2,2,-8,1,7,10};
     return 0;
 }

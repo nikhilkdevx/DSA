@@ -298,15 +298,32 @@ string lcsMem(string str1,string str2,vector<vector<string>>&dp){
 }
 
 // Longest Common SubString
+int lcsubTb(string str1,string str2){
+    vector<vector<int>>s(str1.size()+1,vector<int>(str2.size()+1,0));
+    int n = str1.size();
+    int m = str2.size();
+    int ans = 0;
+    for(int i = 1;i<n+1;i++){
+        for(int j = 1;j<m+1;j++){
+            if(str1[i-1] == str2[j-1]){
+                s[i][j] = s[i-1][j-1] + 1;
+                ans = max(ans,s[i][j]);
+            } else {
+                s[i][j] = 0; 
+            }
+        }
+    }
+    return ans;
+}
 
 int main(){
-    string str1 = "crixr";
-    string str2 = "rxidz";
+    string str1 = "abcde";
+    string str2 = "abgce";
     vector<vector<string>>dp(str1.size()+1,vector<string>(str2.size()+1,"-1"));
     // cout << lcsRec(str1,str2) << endl;
     // cout << lcsRecMem(str1,str2,s) << endl;
     // cout << lcsRecTb(str1,str2);
-    cout << lcsMem(str1,str2,dp);
+    cout << lcsubTb(str1,str2);
 
     return 0;
 }

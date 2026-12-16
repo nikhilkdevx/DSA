@@ -1,6 +1,7 @@
 #include<iostream>
 #include<vector>
 #include<string>
+#include<algorithm>
 #include<unordered_map>
 #include<unordered_set>
 #include<unordered_set>
@@ -337,16 +338,31 @@ void pairSum(vector<int>nums,int target){
 }
 
 // Pair Sum [Pointers Approach]
-void pairSum(vector<int>nums,int target){
+void pairSumPointers(vector<int>nums,int target){
+    sort(nums.begin(),nums.end());
     int n = nums.size();
-    for(int i = 0;i<n;i++){
-        if(nums[i] >= target){
+    int i = 0;
+    int j = n-1;
+    while( i < j ){
+        if(nums[i] + nums[j] == target){
+            cout << "Pairs are : " << nums[i] << "," << nums[j];
+            break;
+        } else if(nums[i] + nums[j] > target){
+            j--;
+        } else {
             i++;
-        } else if(nums[n-1] >= target){
-            
         }
-        if(nums[i] + nums[n-1] == target){
+    }
+}
 
+void pairSumHashing(vector<int>nums,int target){
+    unordered_map<int,int>m;
+    for(int i = 0;i<nums.size();i++){
+        int complete = target - nums[i];
+        if(m.count(complete)){
+            cout << "ans : " << m[complete] << "," << i << endl;
+        } else {
+            m[nums[i]] = i;
         }
     }
 }
@@ -354,6 +370,6 @@ void pairSum(vector<int>nums,int target){
 int main(){
     vector<int>nums = {1,2,11,7,15,5,9};
     int target = 9;
-    pairSum(nums,target);
+    pairSumHashing(nums,target);
     return 0;
 }

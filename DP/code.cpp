@@ -330,7 +330,7 @@ int LIS(vector<int>arr){
     vector<vector<int>>dp(n+1,vector<int>(m+1,0));
     for(int i = 1;i<n+1;i++){
         for(int j = 1;j<m+1;j++){
-            if(arr[n-1] == arr2[m-1]){
+            if(arr[i-1] == arr2[j-1]){
                 dp[i][j] = dp[i-1][j-1] + 1;
             } else {
                 int ans1 = dp[i-1][j];
@@ -342,8 +342,16 @@ int LIS(vector<int>arr){
     return dp[n][m];
 }
 
-int main(){
-    vector<int>arr = {50,3,10,7,40,80};
+// Edit Distance *****
+// WildCard Matching
+bool wildCard(string t,string p){
 
+}
+
+
+int main(){
+    string t = "abcd";
+    string p = "**c?*";
+    
     return 0;
 }

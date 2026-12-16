@@ -343,15 +343,100 @@ int LIS(vector<int>arr){
 }
 
 // Edit Distance *****
+int editDistn(string w1,string w2){
+    int n = w1.size();
+    int m = w2.size();
+    vector<vector<int>>dp(n+1,vector<int>(m+1,0));
+    for(int i = 0;i<n+1;i++){
+        dp[i][0] = i;
+    }
+    for(int j = 0;j<m+1;j++){
+        dp[0][j] = j;
+    }
+    for(int i = 1;i<n+1;i++){
+        for(int j = 1;j<m+1;j++){
+            if(w1[i-1] == w2[j-1]){
+                dp[i][j] = dp[i-1][j-1];
+            } else {
+                dp[i][j] = 1 + min(min(dp[i][j-1],dp[i-1][j]),dp[i-1][j-1]);
+            }
+        }
+    }
+    return dp[n][m];
+}
 // WildCard Matching
 bool wildCard(string t,string p){
+    int n = t.size();
+    int m = p.size();
+    vector<vector<bool>>dp(t.size()+1,vector<bool>(p.size()+1,false));
+    dp[0][0] = true;
+    for(int j = 1;j<m+1;j++){
+        if(p[j-1] == '*'){
+            dp[0][j] = dp[0][j-1];
+        } else {
+            dp[0][j] = false;
+        }
+    }
+
+    for(int i = 1;i<n+1;i++){
+        for(int j = 1;j<m+1;j++){
+            if(t[i-1] == p[j-1] || p[j-1] == '?'){
+                dp[i][j] = dp[i-1][j-1];
+            } else if(p[j-1] == '*'){
+                dp[i][j] = dp[i-1][j] || dp[i][j-1];
+            } else {
+                dp[i][j] = false;
+            }
+        }
+    }
+    return dp[n][m];
+}
+
+// Catlan's Number
+// Nth Catlan [Recursion]
+int catlan(int n){
+    if(n == 0 || n == 1){
+        return 1;
+    }
+    int ans = 0;
+    for(int i = 0;i<n;i++){
+        ans += catlan(i) * catlan(n-1-i);
+    }
+    return ans;
+}
+
+int catlanMem(int n,vector<int>&dp){
+    if(n == 0 || n == 1){
+        return 1;
+    }
+    if(dp[n] != -1){
+        return dp[n];
+    }
+    int ans = 0;
+    for(int i = 0;i<n;i++){
+        ans += catlanMem(i,dp) * catlanMem(n-i-1,dp);
+    }
+    return dp[n] = ans;
+}
+
+int catlanTb(int n){
+    vector<int>dp(n+1,0);
+    dp[0] = 1;
+    dp[1] = 1;
+    int ans = 0;
+    for(int i = 2;i<n+1;i++){
+        for(int j = 0;j<i;j++){
+            dp[i] += dp[j] * dp[i-j-1];
+        }
+    }
+    return dp[n];
 
 }
 
-
 int main(){
-    string t = "abcd";
-    string p = "**c?*";
-    
+    int n = 4;
+    vector<int>dp(n+1,-1);
+    // cout << catlanMem(n,dp) << endl;
+    cout << catlanTb(n);
     return 0;
 }

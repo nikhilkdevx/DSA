@@ -324,9 +324,36 @@ void subArrk(vector<int>nums,int k){
     }
     cout << ans << endl;
 }
+// Pair Sum [Brute Force]
+void pairSum(vector<int>nums,int target){
+    int n = nums.size();
+    for(int i = 0;i<n;i++){
+        for(int j = i+1 ;j<n;j++){
+            if(nums[i] + nums[j] == target){
+                cout << "Pairs are : " << nums[i] << "," << nums[j] << endl;
+            }
+        }
+    }
+}
+
+// Pair Sum [Pointers Approach]
+void pairSum(vector<int>nums,int target){
+    int n = nums.size();
+    for(int i = 0;i<n;i++){
+        if(nums[i] >= target){
+            i++;
+        } else if(nums[n-1] >= target){
+            
+        }
+        if(nums[i] + nums[n-1] == target){
+
+        }
+    }
+}
+
 int main(){
-    vector<int>nums = {1,2,3};
-    int k = 3;
-    subArrk(nums,k);
+    vector<int>nums = {1,2,11,7,15,5,9};
+    int target = 9;
+    pairSum(nums,target);
     return 0;
 }

@@ -263,10 +263,70 @@ void itn(unordered_map<string,string>tickets){
     cout << "Destination Arrived\n";
 }
 
-// Largest Subarr with sum 0
+// Largest Subarr with sum 0 [BruteForce O(n^3)]
+void subArr(vector<int>nums){
+    vector<vector<int>>ans;
+    for(int i = 0;i<nums.size();i++){
+        vector<int>temp;
+        for(int j = i;j<nums.size();j++){
+            temp.push_back(nums[j]);
+            int sum = 0;
+            for(int k = 0;k<temp.size();k++){
+                sum += temp[k];
+            }
+            if(sum == 0){
+                ans.push_back(temp);
+            }
+        }
+    }
+    pair<int,int>Final(0,0);
+    
+    for(int i = 0;i<ans.size();i++){
+        int currLen = ans[i].size();
+        if(Final.second < currLen){
+            Final.first = i;
+            Final.second = currLen;
+        }
+    }
+    cout << "MaxSubArr : " << Final.first << endl; 
+}
 
+// Largest SubArr Optimized 
+void largestSubArr(vector<int>nums){
+    unordered_map<int,int>s;
+    int sum = 0;
+    int ans = 0;
+    for(int i = 0;i<nums.size();i++){
+        sum+= nums[i];
+        if(s.count(sum)){
+            int currLen = i - s[sum];
+            ans = max(currLen,ans);
+        } else {
+            s[sum] = i;
+        }
+    }
+    cout << ans << endl;
+}
 
+void subArrk(vector<int>nums,int k){
+    unordered_map<int,int>m;
+    int ans = 0;
+    int sum = 0;
+    m[0] = 1;
+    for(int i = 0;i<nums.size();i++){
+        sum += nums[i];
+        if(m.count(sum-k)){
+            int currLen = i - m[sum-k];
+            ans = max(ans,currLen);
+        } else {
+            m[sum-k] = i;
+        }
+    }
+    cout << ans << endl;
+}
 int main(){
-    vector<int>nums = {15,-2,2,-8,1,7,10};
+    vector<int>nums = {1,2,3};
+    int k = 3;
+    subArrk(nums,k);
     return 0;
 }

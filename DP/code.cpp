@@ -445,7 +445,47 @@ int mountainRange(int n){
     return dp[n];
 }
 
+// Matrix Chain Multiplication
+int mcmRec(vector<int>nums,int i,int j){
+    if(i == j){
+        return 0;
+    }
+    int ans = INT_MAX;
+    for(int k = i;k<j;k++){
+        int cost1 = mcmRec(nums,i,k);
+        int cost2 = mcmRec(nums,k+1,j);
+
+        int currCost = cost1 + cost2 + (nums[i-1] * nums[k] * nums[j]);
+        ans = min(ans,currCost);
+    }
+    return ans;
+}
+
+int mcmMem(vector<int>nums,int i,int j,vector<vector<int>>&dp){
+    if(i == j){
+        return 0;
+    }
+    if(dp[i][j] != -1){
+        return dp[i][j];
+    }
+    int ans = INT_MAX;
+    for(int k = i;k<j;k++){
+        int cost1 = mcmRec(nums,i,k);
+        int cost2 = mcmRec(nums,k+1,j);
+
+        int currCost = cost1 + cost2 + (nums[i-1] * nums[k] * nums[j]);
+        ans = min(ans,currCost);
+    }
+    return dp[i][j] = ans;
+}
+
+
 int main(){
-    cout << mountainRange(4) << endl;
+    vector<int>nums = {1,2,3,4,3};
+    int n = nums.size();
+    vector<vector<int>>dp(n,vector<int>(n,-1));
+    // cout << mcmRec(nums,1, n-1) << endl;
+    cout << mcmMem(nums,1,n-1,dp) << endl;
+
     return 0;
 }

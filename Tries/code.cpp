@@ -49,7 +49,7 @@ class Trie{
 
     for(int i = 0;i<prefix.size();i++){
         char curr = prefix[i];
-        if(temp->children[curr]){
+        if(temp->children.count(curr)){
             temp = temp->children[curr];
         }else {
             return false;

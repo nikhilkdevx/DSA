@@ -65,22 +65,50 @@ class Trie{
 
     int countNodes(){
         Node* temp = root;
-        int ans = countHelper(temp) - 1;
+        int ans = countHelper(temp);
         return ans;
     }
 
 };
 
-void wordBreak(string &word,vector<string>&dict){
-    Trie trie;
-    for(auto i : dict){
-        trie.insert(i);
+bool wordBreak(string word,vector<string>&dict,Trie &trie){
+    if(word.size() == 0){
+        return true;
     }
-    
+    for(int i = 0;i<word.size();i++){
+        string curr = word.substr(0,i+1);
+        string leftOver = word.substr(i+1);
+        if(trie.search(curr) && wordBreak(leftOver,dict,trie)){
+            return true;
+        }
+    }
+    return false;
+}
+
+int countUniqueSubStrings(string key){
+    Trie trie;
+    for(int i = 0;i<key.size();i++){
+        string curr = key.substr(i);
+        trie.insert(curr);
+    }
+    return trie.countNodes();
+}
+
+void longestWordWithAllPrefix(Trie &trie,vector<string>&dict){
+    string ans = "";
+    for(int i = 0;i<dict.size();i++){
+        string currWord = dict[i];
+        
+    }
 }
 
 int main(){
-    vector<string>dict = {"i","like","app","apple","phone","ice"};
-    string word = "ilikeapple";
+    Trie trie;
+    vector<string>dict = {"a","banana","app","apple","appl","apply","ap"};
+    for(auto i : dict){
+        trie.insert(i);
+    }
+    //  
+
     return 0;
 }

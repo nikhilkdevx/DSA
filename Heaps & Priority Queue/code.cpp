@@ -65,17 +65,20 @@ public:
 };
 
 int main(){
-    Heap heap;
-    heap.push(9);
-    heap.push(4);
-    heap.push(8);
-    heap.push(1);
-    heap.push(2);
-    heap.push(5);
+    // Heap heap;
+    // heap.push(9);
+    // heap.push(4);
+    // heap.push(8);
+    // heap.push(1);
+    // heap.push(2);
+    // heap.push(5);
    
-    while(!heap.empty()){
-       cout << "top = " << heap.top() << endl;
-        heap.pop(); 
-    }
+    // while(!heap.empty()){
+    //    cout << "top = " << heap.top() << endl;
+    //     heap.pop(); 
+    // }
+    int n = 5;
+    cout << n/2 << endl;
+
     return 0;
 }

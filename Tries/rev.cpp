@@ -24,17 +24,17 @@ class Trie{
 
     void insert(string word){
         Node* temp = root;
-        string key = word;
-        sort(key.begin(),key.end());
+        // string key = word;
+        // sort(key.begin(),key.end());
         
-        for(char ch : key){
+        for(char ch : word){
             if(temp->child.count(ch) == 0){
             temp->child[ch] = new Node();
             }
             temp = temp->child[ch];
         }
         temp->endOfWord = true;
-        temp->words.push_back(word);
+        // temp->words.push_back(word);
     }
 
     bool search(string key){
@@ -146,8 +146,8 @@ void grpAna(Trie &trie){
 int main(){
     Trie trie;
     vector<string> dict = {"w","wo","wor","worl","world"};
-    for(auto i : dict){
-        trie.insert(i);
+    for(int i = 0;i<dict.size();i++){
+        trie.insert(dict[i]);
     }
     cout << trie.longestStringwithEow();
     

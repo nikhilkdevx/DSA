@@ -75,7 +75,26 @@ class Trie{
         return ans;
     }
 
-    
+    void longestHelper(Node* root,string &ans,string temp){
+        for(pair<char,Node*>c : root->child){
+            if(c.second->endOfWord){
+            temp += c.first;
+            if((temp.size() == ans.size() && temp < ans) || (temp.size() > ans.size())){
+                ans = temp;
+            }
+
+            longestHelper(c.second,ans,temp);
+            temp = temp.substr(0,temp.size()-1);
+            }
+        }
+    }
+
+    string longestStringwithEow(){
+        string ans = "";
+        string temp = "";
+        longestHelper(root,ans,temp);
+        return ans;
+    }
 
 };
 
@@ -102,17 +121,6 @@ int countUniqueSubStrings(string key){
     return trie.countNodes();
 }
 
-void longestWordWithAllPrefix(Trie &trie,vector<string>&dict){
-    string ans = "";
-    for(int i = 0;i<dict.size();i++){
-        string currWord = dict[i];
-        
-    }
-}
-
-// Assign Question
-// 1
-
 void collect(Node* root,vector<vector<string>>&ans){
     if(root->endOfWord){
         ans.push_back(root->words);
@@ -137,10 +145,11 @@ void grpAna(Trie &trie){
 
 int main(){
     Trie trie;
-    vector<string> dict = {"eat","tea","tan","ate","nat","bat"};
+    vector<string> dict = {"w","wo","wor","worl","world"};
     for(auto i : dict){
         trie.insert(i);
     }
-    grpAna(trie);
+    cout << trie.longestStringwithEow();
+    
     return 0;
 }

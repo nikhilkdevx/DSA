@@ -206,26 +206,43 @@ using namespace std;
 // };
 
 // Max Sliding Window
-void slidingWind(vector<int>arr,int K){
-    priority_queue<pair<int,int>>pq;
-    for(int i = 0;i<K;i++){
-        pq.push(make_pair(arr[i],i));
-    }
-    cout << pq.top().first << " ";
+// void slidingWind(vector<int>arr,int K){
+//     priority_queue<pair<int,int>>pq;
+//     for(int i = 0;i<K;i++){
+//         pq.push(make_pair(arr[i],i));
+//     }
+//     cout << pq.top().first << " ";
 
-    for(int i = K;i<arr.size();i++){
-        while(!pq.empty() && pq.top().second <= i-K){
+//     for(int i = K;i<arr.size();i++){
+//         while(!pq.empty() && pq.top().second <= i-K){
+//             pq.pop();
+//         }
+//         pq.push(make_pair(arr[i],i));
+//         cout << pq.top().first << " ";
+//     }
+//     cout << endl;
+// }
+
+void MinSlidingWindow(vector<int>nums,int k){
+   priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>>pq;
+   for(int i = 0;i<k;i++){
+    pq.push(make_pair(nums[i],i));
+   }
+   cout << pq.top().first << " ";
+   for(int i = k;i<nums.size();i++){
+        while(!pq.empty() && pq.top().second <= i-k){
             pq.pop();
         }
-        pq.push(make_pair(arr[i],i));
+        pq.push(make_pair(nums[i],i));
         cout << pq.top().first << " ";
     }
     cout << endl;
+   
 }
 
 int main(){
     vector<int>arr = {1,3,-1,-3,5,3,6,7};
     int K = 3;
-    slidingWind(arr,K);
+    MinSlidingWindow(arr,K);
     return 0;
 }

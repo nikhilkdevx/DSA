@@ -70,7 +70,7 @@ void prefixProblem(vector<string> dict){
 }
 
 int main(){
-    vector<string> dict = {"zebra","dog","duck","dove"};
+    vector<string> dict = {"eat","tea","tan","ate","nat","bat"};
     prefixProblem(dict);
     return 0;
 }

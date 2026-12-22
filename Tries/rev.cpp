@@ -102,13 +102,19 @@ void longestWordWithAllPrefix(Trie &trie,vector<string>&dict){
     }
 }
 
+// Assign Question
+// 1
+void groupAnagram(Trie & trie){
+    
+}
+
+
 int main(){
     Trie trie;
-    vector<string>dict = {"a","banana","app","apple","appl","apply","ap"};
+    vector<string> dict = {"eat","tea","tan","ate","nat","bat"};
     for(auto i : dict){
         trie.insert(i);
     }
-    //  
 
     return 0;
 }

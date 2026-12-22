@@ -1,6 +1,7 @@
 #include<iostream>
 #include<vector>
 #include<string>
+#include<algorithm>
 #include<unordered_map>
 using namespace std;
 
@@ -8,6 +9,7 @@ class Node{
     public:
     unordered_map<char,Node*>child;
     bool endOfWord;
+    vector<string>words;
     Node(){
         endOfWord = false;
     }
@@ -20,15 +22,19 @@ class Trie{
     root = new Node();
     }
 
-    void insert(string key){
+    void insert(string word){
         Node* temp = root;
-        for(int i = 0;i<key.size();i++){
-            if(temp->child.count(key[i]) == 0){
-                temp->child[key[i]] = new Node;
+        string key = word;
+        sort(key.begin(),key.end());
+        
+        for(char ch : key){
+            if(temp->child.count(ch) == 0){
+            temp->child[ch] = new Node();
             }
-            temp = temp->child[key[i]];
+            temp = temp->child[ch];
         }
         temp->endOfWord = true;
+        temp->words.push_back(word);
     }
 
     bool search(string key){
@@ -69,6 +75,8 @@ class Trie{
         return ans;
     }
 
+    
+
 };
 
 bool wordBreak(string word,vector<string>&dict,Trie &trie){
@@ -104,8 +112,26 @@ void longestWordWithAllPrefix(Trie &trie,vector<string>&dict){
 
 // Assign Question
 // 1
-void groupAnagram(Trie & trie){
-    
+
+void collect(Node* root,vector<vector<string>>&ans){
+    if(root->endOfWord){
+        ans.push_back(root->words);
+    }
+
+    for(auto p : root->child){
+        collect(p.second,ans);
+    }
+}
+
+void grpAna(Trie &trie){
+    vector<vector<string>>ans;
+    collect(trie.root,ans);
+    for(int i = 0;i<ans.size();i++){
+        for(int j = 0;j<ans[i].size();j++){
+            cout << ans[i][j] << " ";
+        }
+        cout << endl;
+    }
 }
 
 
@@ -115,6 +141,6 @@ int main(){
     for(auto i : dict){
         trie.insert(i);
     }
-
+    grpAna(trie);
     return 0;
 }

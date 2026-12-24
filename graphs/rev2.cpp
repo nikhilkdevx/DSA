@@ -90,6 +90,28 @@ class Graph{
         return false;
     }
 
+    bool isBipaprtiteGraphHelper(int node){
+        queue<int>q;
+        vector<int>color(V,-1);  
+        q.push(node);
+        color[node] = 0;
+        while(!q.empty()){
+            int curr = q.front();
+            q.pop();
+            for(auto x : l[curr]){
+                if(color[x] == -1){
+                    color[x] = !color[curr];
+                    q.push(x);
+                } else {
+                    if(color[curr] == color[x]){
+                        return false;
+                    }
+                } 
+            }
+        }
+        return true;
+    }
+
     public:
     Graph(int V,bool undir=true){
         this->V = V;
@@ -171,17 +193,25 @@ class Graph{
 
     // Biparptite Graph
 
+    bool isBipartiteGraph(){
+        for(int i = 0;i<V;i++){
+            if(!isBipaprtiteGraphHelper(i)){
+                return false;
+            } 
+        }
+        return true;
+    }
 
+    // AllPath Problem
 };
 
 int main(){
-    Graph graph(5);
+    Graph graph(4);
     graph.addEdge(0,1);
     graph.addEdge(0,2);
     graph.addEdge(1,3);
     graph.addEdge(2,3);
     graph.addEdge(0,3);
-    
-    cout<< graph.isCycleDir() << endl;
+    cout << graph.isBipartiteGraph() << endl;
     return 0;
 }

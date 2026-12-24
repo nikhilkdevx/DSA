@@ -112,6 +112,22 @@ class Graph{
         return true;
     }
 
+    void allPathHelper(int src,int dest, vector<int>&path){
+        if(src == dest){
+            for(int i = 0;i<path.size();i++){
+                cout << path[i] << " ";
+            }
+            cout << dest << endl;
+            return;
+        }
+        path.push_back(src);
+        for(auto x : l[src]){
+            allPathHelper(x,dest,path);
+        }
+        path.pop_back();
+
+    }
+
     public:
     Graph(int V,bool undir=true){
         this->V = V;
@@ -203,15 +219,23 @@ class Graph{
     }
 
     // AllPath Problem
+
+    void allPath(int src,int dest){
+       vector<int>path;
+       allPathHelper(src,dest,path);
+        
+    }     
 };
 
 int main(){
-    Graph graph(4);
-    graph.addEdge(0,1);
-    graph.addEdge(0,2);
-    graph.addEdge(1,3);
+    Graph graph(6,false);
+    graph.addEdge(5,0);
+    graph.addEdge(5,2);
     graph.addEdge(2,3);
     graph.addEdge(0,3);
-    cout << graph.isBipartiteGraph() << endl;
+    graph.addEdge(3,1);
+    graph.addEdge(4,1);
+    graph.addEdge(4,0);
+    graph.allPath(5,1);
     return 0;
 }

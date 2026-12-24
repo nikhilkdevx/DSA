@@ -169,13 +169,18 @@ class Graph{
         return false;
     }
 
+    // Biparptite Graph
+
+
 };
 
 int main(){
-    Graph graph(5,false);
-    graph.addEdge(1,2);
+    Graph graph(5);
+    graph.addEdge(0,1);
+    graph.addEdge(0,2);
+    graph.addEdge(1,3);
     graph.addEdge(2,3);
-    graph.addEdge(4,2);
+    graph.addEdge(0,3);
     
     cout<< graph.isCycleDir() << endl;
     return 0;

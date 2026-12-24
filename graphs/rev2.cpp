@@ -11,7 +11,7 @@ using namespace std;
 class Graph{
     int V;
     list<int> *l;
-    
+    bool undir;
     void DFSHelper(int node,vector<bool>&vis){
         vis[node] = true;
         cout << node << " "; 
@@ -55,15 +55,53 @@ class Graph{
         }
     }
 
+    bool undirCycleHelper(int node,vector<bool>&vis,int par){
+        vis[node] = true;
+        for(auto x : l[node]){
+            if(!vis[x]){
+                if(undirCycleHelper(x,vis,node)){
+                    return true;
+                }
+            } else {
+                if(par != x){
+                    return true;
+                }
+            }
+        }
+        return false;  
+    }
+
+    bool dirCycleHelper(int node,vector<bool>&vis,vector<bool>&recPath){
+        vis[node] = true;
+        recPath[node] = true;
+
+        for(auto x : l[node]){
+            if(!vis[x]){
+                if(dirCycleHelper(x,vis,recPath)){
+                    return true;
+                }
+            } else {
+                if(recPath[x]){
+                    return true;
+                }
+            }
+        }
+        recPath[node] = false;
+        return false;
+    }
+
     public:
-    Graph(int V){
+    Graph(int V,bool undir=true){
         this->V = V;
+        this->undir = undir;
         l = new list<int>[V];
     }
     
     void addEdge(int u,int v){
         l[u].push_back(v);
-        l[v].push_back(u);
+        if(undir){
+            l[v].push_back(u);
+        }
     }
 
     void print(){
@@ -91,6 +129,7 @@ class Graph{
         for(int i = 0;i<V;i++){
             if(!vis[i]){
                 DFSHelper(i,vis);
+
             }
             
         }
@@ -104,18 +143,40 @@ class Graph{
         return false;
     }
 
+    // Cycles In Graph
+    bool isCycleUndir(){
+        vector<bool>vis(V,false);
+        for(int i = 0;i<V;i++){
+            if(!vis[i]){
+                if(undirCycleHelper(i,vis,-1)){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    bool isCycleDir(){
+        vector<bool>vis(V,false);
+        vector<bool>recPath(V,false);
+        for(int i = 0;i<V;i++){
+            if(!vis[i]){
+                if(dirCycleHelper(i,vis,recPath)){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
 };
 
 int main(){
-    Graph graph(7);
-    graph.addEdge(0,1);
-    graph.addEdge(0,2);
-    graph.addEdge(1,3);
-    graph.addEdge(2,4);
-    graph.addEdge(3,5);
-    graph.addEdge(3,4);
-    graph.addEdge(4,5);
-    graph.BFS();
+    Graph graph(5,false);
+    graph.addEdge(1,2);
+    graph.addEdge(2,3);
+    graph.addEdge(4,2);
     
+    cout<< graph.isCycleDir() << endl;
     return 0;
 }

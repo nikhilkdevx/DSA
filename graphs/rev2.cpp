@@ -4,10 +4,43 @@
 #include<queue>
 #include<algorithm>
 #include<stack>
+#include<unordered_map>
 using namespace std;
 
 // Adjacency List
+class Graph{
+    int V;
+    list<int> *l;
+    public:
+    Graph(int V){
+        this->V = V;
+        l = new list<int>[V];
+    }
+    
+    void addEdge(int u,int v){
+        l[u].push_back(v);
+        l[v].push_back(u);
+    }
+
+    void print(){
+        for(int i = 0;i<V;i++){
+            cout << i << ": ";
+            for(auto x : l[i]){
+                cout << x << " ";
+            }
+            cout << endl;
+        }
+        
+    }
+};
 
 int main(){
+    Graph graph(5);
+    graph.addEdge(0,1);
+    graph.addEdge(2,3);
+    graph.addEdge(3,4);
+    graph.addEdge(1,2);
+    graph.addEdge(4,1);
+    graph.print();
     return 0;
 }

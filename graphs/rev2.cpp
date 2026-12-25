@@ -323,23 +323,44 @@ class Edge{
                 }
             }
         }
-        
 
+        for(auto d : dist){
+            cout << d << " ";
+        }
+        cout << endl;
+
+    }
+
+    void bellManFord(vector<vector<Edge>>graph,int src){
+        int n = graph.size();
+        vector<int>dist(graph.size(),INT_MAX);
+        dist[src] = 0;
+
+        for(int i = 0;i<n-1;i++){
+            for(int u = 0;u<n;u++){
+                for(auto e : graph[u]){
+                    if(dist[e.v] > dist[u] + e.wt){
+                        dist[e.v] = dist[u] + e.wt;
+                    }
+                }
+            }
+        }
+
+        for(auto d : dist){
+            cout  << d << " ";
+        }
+        cout << endl;
 
     }
 };
 int main(){
-    vector<vector<Edge>>graph(6);
+    vector<vector<Edge>>graph(5);
     graph[0].push_back(Edge(1,2));
     graph[0].push_back(Edge(2,4));
 
-    graph[1].push_back(Edge(2,1));
-    graph[1].push_back(Edge(3,7));
-
-    graph[2].push_back(Edge(4,3));
-    graph[3].push_back(Edge(5,1));
-
-    graph[4].push_back(Edge(3,2));
-    graph[4].push_back(Edge(2,5));
+    graph[1].push_back(Edge(2,-4));
+    graph[2].push_back(Edge(3,2));
+    graph[3].push_back(Edge(4,4));
+    graph[4].push_back(Edge(1,-1));
     return 0;
 }

@@ -1,4 +1,4 @@
-// DisJoint Set
+ // DisJoint Set
 #include<iostream>
 #include<vector>
 using namespace std;

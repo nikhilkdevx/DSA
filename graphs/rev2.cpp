@@ -296,15 +296,17 @@ class Graph{
 
 // Dijkstra Algo
 class Edge{
+    public:
     int v;
     int wt;
-    public:
+    
     Edge(int v,int wt){
         this->v = v;
         this->wt = wt;
     }
 
-
+   
+};
     void dijkshtraAlgo(int src,vector<vector<Edge>>graph){
         int n = graph.size();
         priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>>pq;
@@ -352,15 +354,47 @@ class Edge{
         cout << endl;
 
     }
-};
-int main(){
-    vector<vector<Edge>>graph(5);
-    graph[0].push_back(Edge(1,2));
-    graph[0].push_back(Edge(2,4));
 
-    graph[1].push_back(Edge(2,-4));
-    graph[2].push_back(Edge(3,2));
-    graph[3].push_back(Edge(4,4));
-    graph[4].push_back(Edge(1,-1));
+void primsAlgo(int src,vector<vector<Edge>>graph){
+    int n = graph.size();
+    priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>>pq;
+    vector<bool>vis(n,false);
+    pq.push(make_pair(0,src));
+    int ans = 0;
+    while(!pq.empty()){
+        int u = pq.top().second;
+        int wt = pq.top().first;
+        pq.pop();
+        if(vis[u]){
+            continue;
+        }
+        ans += wt;
+        vis[u] = true;
+        for(auto x : graph[u]){
+            if(!vis[x.v]){
+                pq.push(make_pair(x.wt,x.v));
+            }
+        }
+    }
+    cout << "The Min Cost of This graph can be " << ans << endl;
+}
+int main(){
+    vector<vector<Edge>>graph(4);
+     graph[0].push_back(Edge(1,10));
+    graph[1].push_back(Edge(0,10));
+
+    graph[0].push_back(Edge(2,15));
+    graph[2].push_back(Edge(0,15));
+
+    graph[0].push_back(Edge(3,30));
+    graph[3].push_back(Edge(0,30));
+
+    graph[1].push_back(Edge(3,40));
+    graph[3].push_back(Edge(1,40));
+
+    graph[2].push_back(Edge(3,50));
+    graph[3].push_back(Edge(2,50));
+
+    primsAlgo(3,graph);
     return 0;
 }

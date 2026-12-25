@@ -112,7 +112,7 @@ class Graph{
         return true;
     }
 
-    void allPathHelper(int src,int dest, vector<int>&path){
+    void allPathHelper(int src,int dest, vector<int>&path,vector<bool>&vis){
         if(src == dest){
             for(int i = 0;i<path.size();i++){
                 cout << path[i] << " ";
@@ -120,10 +120,15 @@ class Graph{
             cout << dest << endl;
             return;
         }
+        vis[src] = true;
         path.push_back(src);
         for(auto x : l[src]){
-            allPathHelper(x,dest,path);
+            if(!vis[x]){
+                allPathHelper(x,dest,path,vis);
+            }
+           
         }
+        vis[src] = false;
         path.pop_back();
 
     }
@@ -222,7 +227,8 @@ class Graph{
 
     void allPath(int src,int dest){
        vector<int>path;
-       allPathHelper(src,dest,path);
+       vector<bool>vis(V,false);
+       allPathHelper(src,dest,path,vis);
         
     }     
 };
@@ -234,7 +240,7 @@ int main(){
     graph.addEdge(2,3);
     graph.addEdge(0,3);
     graph.addEdge(3,1);
-    graph.addEdge(4,1);
+    graph.addEdge(1,4);
     graph.addEdge(4,0);
     graph.allPath(5,1);
     return 0;

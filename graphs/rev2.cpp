@@ -133,6 +133,24 @@ class Graph{
 
     }
 
+    void topoHelper(vector<bool>&vis,int node,stack<int>&s){
+        vis[node] = true;
+        for(auto x : l[node]){
+            if(!vis[x]){
+                topoHelper(vis,x,s);
+            }
+        }
+        s.push(node);
+    }
+
+    void calcIndegree(vector<int>&count){
+        for(int i = 0;i<V;i++){
+            for(auto x : l[i]){
+                count[x]++;
+            }
+        }
+    }
+
     public:
     Graph(int V,bool undir=true){
         this->V = V;
@@ -231,17 +249,60 @@ class Graph{
        allPathHelper(src,dest,path,vis);
         
     }     
+
+    // Topo Sort [Only Works in DAGs]
+    void topoSorting(){
+        vector<bool>vis(V,false);
+        stack<int>s;
+        for(int i = 0;i<V;i++){
+            if(!vis[i]){
+                topoHelper(vis,i,s);
+            }
+        }
+        while(!s.empty()){
+            cout << s.top() << " ";
+            s.pop();
+        }
+        cout << endl;
+    }
+
+    //Kahn's Algo [For TopoSorting and Cycle Detect.]
+    void topoByKhan(){
+        vector<int>count(V,0);
+        calcIndegree(count);
+        queue<int>q;
+        for(int i = 0 ; i<V;i++){
+            if(count[i] == 0){
+                q.push(i);
+            }
+        }
+
+        while(!q.empty()){
+            int curr = q.front();
+            q.pop();
+            cout << curr << " ";
+            for(auto x : l[curr]){
+                count[x]--;
+                if(count[x] == 0){
+                    q.push(x);
+                }
+            }
+        }
+        cout << endl;
+    }
+
+
+
 };
 
 int main(){
     Graph graph(6,false);
+    graph.addEdge(2,3);
+    graph.addEdge(3,1);
+    graph.addEdge(4,0);
+    graph.addEdge(4,1);
     graph.addEdge(5,0);
     graph.addEdge(5,2);
-    graph.addEdge(2,3);
-    graph.addEdge(0,3);
-    graph.addEdge(3,1);
-    graph.addEdge(1,4);
-    graph.addEdge(4,0);
-    graph.allPath(5,1);
+    graph.topoByKhan();
     return 0;
 }

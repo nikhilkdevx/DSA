@@ -303,8 +303,31 @@ class Edge{
         this->v = v;
         this->wt = wt;
     }
-};
 
+
+    void dijkshtraAlgo(int src,vector<vector<Edge>>graph){
+        int n = graph.size();
+        priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>>pq;
+        vector<int>dist(n,INT_MAX);
+        pq.push(make_pair(0,src));
+        dist[src] = 0;
+
+        while (!pq.empty()){
+            int u = pq.top().second;
+            pq.pop();
+
+            for(auto e : graph[u]){
+                if(dist[e.v] > dist[u] + e.wt){
+                    dist[e.v] = dist[u] + e.wt;
+                    pq.push(make_pair(dist[e.v],e.v));
+                }
+            }
+        }
+        
+
+
+    }
+};
 int main(){
     vector<vector<Edge>>graph(6);
     graph[0].push_back(Edge(1,2));

@@ -378,9 +378,14 @@ void primsAlgo(int src,vector<vector<Edge>>graph){
     }
     cout << "The Min Cost of This graph can be " << ans << endl;
 }
+
+// Disjoint Set
+class DisjointSet{
+
+};
 int main(){
     vector<vector<Edge>>graph(4);
-     graph[0].push_back(Edge(1,10));
+    graph[0].push_back(Edge(1,10));
     graph[1].push_back(Edge(0,10));
 
     graph[0].push_back(Edge(2,15));

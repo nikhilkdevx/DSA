@@ -381,8 +381,42 @@ void primsAlgo(int src,vector<vector<Edge>>graph){
 
 // Disjoint Set
 class DisjointSet{
+    public:
+    int n;
+    vector<int>par;
+    vector<int>rank;
 
+    DisjointSet(int n){
+        this->n = n;
+        for(int i = 0;i<n;i++){
+            par[i] = i;
+            rank.push_back(0);
+        }
+    }
+
+    int find(int x){
+       if(par[x] == x){
+            return x;
+       } 
+       return par[x] = find(par[x]);
+    }  
+
+    void unionByRank(int a,int b){
+        int parA = find(a);
+        int parB = find(b);
+        if(rank[parA] == rank[parB]){
+            par[parB] = parA;
+            rank[parA]++;
+        } else if(rank[parA] > rank[parB]){
+            par[parB] = parA;
+        } else {
+            par[parA] = parB;
+        }
+    }
 };
+
+//KrushKalAlgo
+
 int main(){
     vector<vector<Edge>>graph(4);
     graph[0].push_back(Edge(1,10));

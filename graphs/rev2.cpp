@@ -297,10 +297,12 @@ class Graph{
 // Dijkstra Algo
 class Edge{
     public:
+    int u;
     int v;
     int wt;
     
-    Edge(int v,int wt){
+    Edge(int u,int v,int wt){
+        this->u = u;
         this->v = v;
         this->wt = wt;
     }
@@ -385,6 +387,7 @@ class DisjointSet{
     int n;
     vector<int>par;
     vector<int>rank;
+    vector<Edge>edges;
 
     DisjointSet(int n){
         this->n = n;
@@ -418,22 +421,8 @@ class DisjointSet{
 //KrushKalAlgo
 
 int main(){
-    vector<vector<Edge>>graph(4);
-    graph[0].push_back(Edge(1,10));
-    graph[1].push_back(Edge(0,10));
+    
 
-    graph[0].push_back(Edge(2,15));
-    graph[2].push_back(Edge(0,15));
-
-    graph[0].push_back(Edge(3,30));
-    graph[3].push_back(Edge(0,30));
-
-    graph[1].push_back(Edge(3,40));
-    graph[3].push_back(Edge(1,40));
-
-    graph[2].push_back(Edge(3,50));
-    graph[3].push_back(Edge(2,50));
-
-    primsAlgo(3,graph);
+   
     return 0;
 }

@@ -291,18 +291,32 @@ class Graph{
         cout << endl;
     }
 
+};
 
 
+// Dijkstra Algo
+class Edge{
+    int v;
+    int wt;
+    public:
+    Edge(int v,int wt){
+        this->v = v;
+        this->wt = wt;
+    }
 };
 
 int main(){
-    Graph graph(6,false);
-    graph.addEdge(2,3);
-    graph.addEdge(3,1);
-    graph.addEdge(4,0);
-    graph.addEdge(4,1);
-    graph.addEdge(5,0);
-    graph.addEdge(5,2);
-    graph.topoByKhan();
+    vector<vector<Edge>>graph(6);
+    graph[0].push_back(Edge(1,2));
+    graph[0].push_back(Edge(2,4));
+
+    graph[1].push_back(Edge(2,1));
+    graph[1].push_back(Edge(3,7));
+
+    graph[2].push_back(Edge(4,3));
+    graph[3].push_back(Edge(5,1));
+
+    graph[4].push_back(Edge(3,2));
+    graph[4].push_back(Edge(2,5));
     return 0;
 }

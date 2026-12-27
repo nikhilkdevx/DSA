@@ -57,8 +57,21 @@ Node* buildTree(vector<int>&node){
     return root;
 }
 
+bool search(Node* root,int val){
+    if(root == NULL){
+        return false;
+    }
+    if(root->val == val){
+        return true;
+    }
+    if(root->val > val){
+        return search(root->left,val);
+    } else {
+        return search(root->right,val);
+    }
+}
 int main(){
-    vector<int>nodes = {1,2,3};
+    vector<int>nodes = {2,1,3};
     Node* root = buildTree(nodes);
     preorder(root);
     cout << endl;

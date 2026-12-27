@@ -38,8 +38,15 @@ void preorder(Node* root){
 
 Node* insert(Node* root,int idx){
     if(root == NULL){
-
+        root = new Node(idx);
+        return root;
     }
+    if(root->val > idx){
+        root->left = insert(root->left,idx);
+    } else {
+        root->right = insert(root->right,idx);
+    }
+    return root;
 }
 
 Node* buildTree(vector<int>&node){

@@ -73,8 +73,6 @@ bool search(Node* root,int val){
 int main(){
     vector<int>nodes = {2,1,3};
     Node* root = buildTree(nodes);
-    preorder(root);
-    cout << endl;
-    inorder(root);
+    cout << search(root,3);
     return 0;
 }

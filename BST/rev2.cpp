@@ -72,10 +72,43 @@ bool search(Node* root,int val){
 }
 
 // Deleting Node in Bst's
+Node* getInorderSuccessor(Node* root){
+    while (root->left != NULL){
+        root = root->left;
+    }
+    return root;
+    
+}
 Node* deleteNode(Node* root,int val){
     if(root == NULL){
         return NULL;
     }
+    if(root->val == val){
+        if(root->left == NULL && root->right == NULL){
+            delete root;
+            return NULL;
+        } else if(root->left == NULL || root->right == NULL){
+            Node* child = NULL;
+            if(root->left != NULL){
+                child = root->left;
+            } else {
+                child = root->right;
+            }
+            delete root;
+            return child;
+        } else {
+            // converting that root into leaf Node
+            Node* inorderSuccessor = getInorderSuccessor(root->right);
+            root->val = inorderSuccessor->val;
+            root->right = deleteNode(root->right,inorderSuccessor->val);
+            return root;
+        }
+    } else if(root->val > val){
+        root->left = deleteNode(root->left,val);
+    } else {
+        root->right = deleteNode(root->right,val);
+    }
+    return root;
 }
 int main(){
     vector<int>nodes = {2,1,3};

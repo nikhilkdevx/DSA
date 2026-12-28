@@ -70,6 +70,13 @@ bool search(Node* root,int val){
         return search(root->right,val);
     }
 }
+
+// Deleting Node in Bst's
+Node* deleteNode(Node* root,int val){
+    if(root == NULL){
+        return NULL;
+    }
+}
 int main(){
     vector<int>nodes = {2,1,3};
     Node* root = buildTree(nodes);

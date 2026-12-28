@@ -130,9 +130,40 @@ void print(Node* root,int src,int dest){
         }
     }
 }  
+
+// Root to Leaf Path
+void printPath(vector<int>&temp){
+    for(int i = 0;i<temp.size();i++){
+        cout << temp[i] << " ";
+    }
+    cout << endl;
+}
+void rtlhelper(Node* root,vector<int>&temp){
+    if(root == NULL){
+        return;
+    }
+    temp.push_back(root->val);
+    if(root->left == NULL && root->right == NULL){
+        printPath(temp);
+        temp.pop_back();
+        return;
+    }
+    
+    rtlhelper(root->left,temp);
+    rtlhelper(root->right,temp);
+    temp.pop_back();
+
+}
+void rootToLeaf(Node* root){
+    if(root == NULL){
+        return;
+    }
+    vector<int>temp;
+    rtlhelper(root,temp);
+}
 int main(){
     vector<int>nodes = {8,5,10,11,14,3,1,4};
     Node* root = buildTree(nodes);
-    print(root,5,12);
+    rootToLeaf(root);
     return 0;
 }

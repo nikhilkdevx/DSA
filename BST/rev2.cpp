@@ -110,9 +110,29 @@ Node* deleteNode(Node* root,int val){
     }
     return root;
 }
+
+// Print In Range
+void inorderHelper(Node* root,vector<int>&temp){
+    if(root == NULL){
+        return;
+    }
+    inorderHelper(root->left,temp);
+    temp.push_back(root->val);
+    inorderHelper(root->right,temp);
+
+}
+void print(Node* root,int src,int dest){
+    vector<int>temp;
+    inorderHelper(root,temp);
+    for(int i = 0;i<temp.size();i++){
+        if(temp[i] >= src && temp[i] <= dest){
+            cout << temp[i] << " ";
+        }
+    }
+}  
 int main(){
-    vector<int>nodes = {2,1,3};
+    vector<int>nodes = {8,5,10,11,14,3,1,4};
     Node* root = buildTree(nodes);
-    cout << search(root,3);
+    print(root,5,12);
     return 0;
 }

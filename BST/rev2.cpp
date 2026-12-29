@@ -163,14 +163,14 @@ void rootToLeaf(Node* root){
 }
 
 // Size of Largest BST in BT
-class BSTNode{
+class Info{
     public:
     int min;
     int max;
     bool isbstNode;
     int size;
 
-    BSTNode(int min,int max,bool isbstNode, int size){
+    Info(int min,int max,bool isbstNode, int size){
         this->max = max;
         this->min = min;
         this->isbstNode = isbstNode;
@@ -178,9 +178,7 @@ class BSTNode{
     }
 
 };
-void largestBST(Node* root){
 
-}
 int main(){
     Node* root = new Node(50);
     root->right = new Node(60);
@@ -191,6 +189,8 @@ int main(){
     root->left = new Node(30);
     root->left->right = new Node(20);
     root->left->left = new Node(5);
-    largestBST(root);
+    
+
+    
     return 0;
 }

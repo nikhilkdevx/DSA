@@ -357,7 +357,7 @@ class Edge{
 
     }
 
-void primsAlgo(int src,vector<vector<Edge>>graph){
+    void primsAlgo(int src,vector<vector<Edge>>graph){
     int n = graph.size();
     priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>>pq;
     vector<bool>vis(n,false);
@@ -407,6 +407,9 @@ class DisjointSet{
     void unionByRank(int a,int b){
         int parA = find(a);
         int parB = find(b);
+        if(parA == parB){
+            return;
+        }
         if(rank[parA] == rank[parB]){
             par[parB] = parA;
             rank[parA]++;
